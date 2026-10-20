@@ -2,8 +2,6 @@
    styles.css - Campbell Wright Portfolio
    ================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap');
-
 /* ----------------------------------------------------------------
    Reset
 ---------------------------------------------------------------- */
@@ -1377,4 +1375,37 @@ section { padding: 5rem 0; }
 @media print {
     .navbar, .footer, .pdf-bar { display: none; }
     .resume-viewer { height: auto; border: none; }
+}
+
+
+/* ================================================================
+   Accessibility
+================================================================ */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--r-sm);
+    z-index: 2000;
+    transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0.75rem; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .fade-up { opacity: 1 !important; transform: none !important; }
 }
