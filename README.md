@@ -4,7 +4,7 @@
 
 - **Home** (`index.html`) - Landing page with an about summary
 - **Resume** (`resume.html`) - Embedded PDF resume viewer
-- **Projects** (`projects.html`) - Showcase of personal projects
+- **Projects** (`projects.html`) - Filterable showcase of projects (software, infrastructure, embedded, games); private repos are noted as such
 - **Contact** (`contact.html`) - Contact information and links
 
 ## Contact

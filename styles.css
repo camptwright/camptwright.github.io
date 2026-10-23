@@ -1409,3 +1409,15 @@ section { padding: 5rem 0; }
     }
     .fade-up { opacity: 1 !important; transform: none !important; }
 }
+
+/* Private-repo note on project cards */
+.project-private {
+    cursor: default;
+    font-weight: 500;
+    font-size: 0.8125rem;
+}
+.project-private:hover {
+    color: var(--text-secondary);
+    border-color: var(--border);
+    background: none;
+}
