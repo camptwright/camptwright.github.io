@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade | Campbell Wright</title>
+    <meta name="description" content="Ten short games built for this site, about on-call shifts, cables, racks, bugs, ports, latency, caches, bots, CI and the terminal.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/arcade.html">
+    <meta property="og:title" content="Campbell Wright's arcade">
+    <meta property="og:description" content="Ten short games about servers, bugs and on-call shifts.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page arcade">
+        <header class="arcade-head">
+            <p class="player-tag"><b>Bonus levels</b> &middot; 10 cabinets</p>
+            <h1>Arcade</h1>
+            <p class="lede">Short games about the work: on-call shifts, cables, racks, bugs, ports, latency, caches, bots, CI and the terminal. Each one is built from scratch for this site, and old cheat codes still work in all of them.</p>
+        </header>
+
+        <ul class="cabinets">
+            <li class="cabinet cabinet-lead">
+                <a href="/play.html" data-sfx>
+                    <span class="cab-tag">Homelab &middot; on call</span>
+                    <span class="cab-name">Uptime</span>
+                    <span class="cab-line">Keep six services and a tunnel alive for a 90-second shift. Restart early and nothing drops.</span>
+                    <span class="cab-best">Best <b data-best="uptime.best" data-unit="%">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/snake.html" data-sfx>
+                    <span class="cab-tag">Classic &middot; snake</span>
+                    <span class="cab-name">Packet Snake</span>
+                    <span class="cab-line">You are a patch cable. Eat packets, grow, stay off the walls.</span>
+                    <span class="cab-best">Best <b data-best="snake.best" data-unit=" packets">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/stack.html" data-sfx>
+                    <span class="cab-tag">Homelab &middot; stacker</span>
+                    <span class="cab-name">Rack &amp; Stack</span>
+                    <span class="cab-line">Drop servers onto the rails. The overhang gets cut. Fill 42U.</span>
+                    <span class="cab-best">Best <b data-best="stack.best" data-unit="U">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/sweep.html" data-sfx>
+                    <span class="cab-tag">Software &middot; minesweeper</span>
+                    <span class="cab-name">Bug Sweep</span>
+                    <span class="cab-line">22 bugs in a 160-line codebase. Check every clean line to ship.</span>
+                    <span class="cab-best">Best <b data-best="sweep.best" data-unit=" s">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/ports.html" data-sfx>
+                    <span class="cab-tag">Security &middot; brick breaker</span>
+                    <span class="cab-name">Firewall</span>
+                    <span class="cab-line">Bounce the probe to close 32 open ports before the box is breached.</span>
+                    <span class="cab-best">Best <b data-best="ports.best" data-unit=" pts">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/ping.html" data-sfx>
+                    <span class="cab-tag">Classic &middot; paddle tennis</span>
+                    <span class="cab-name">Ping</span>
+                    <span class="cab-line">Rally against a remote host that sees the packet late. First to 7.</span>
+                    <span class="cab-best">Best <b data-best="ping.best" data-unit="" data-prefix="+">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/cache.html" data-sfx>
+                    <span class="cab-tag">Software &middot; memory</span>
+                    <span class="cab-name">Cache Hit</span>
+                    <span class="cab-line">Match 12 pairs of keys across 24 cache lines. Fewest misses wins.</span>
+                    <span class="cab-best">Best <b data-best="cache.best" data-unit=" misses">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/ddos.html" data-sfx>
+                    <span class="cab-tag">Security &middot; shooter</span>
+                    <span class="cab-name">Rate Limit</span>
+                    <span class="cab-line">Shoot down waves of bot requests before they reach the server.</span>
+                    <span class="cab-best">Best <b data-best="ddos.best" data-unit=" pts">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/runner.html" data-sfx>
+                    <span class="cab-tag">Software &middot; runner</span>
+                    <span class="cab-name">CI Runner</span>
+                    <span class="cab-line">Jump the failing tests. The longer it stays green, the faster it runs.</span>
+                    <span class="cab-best">Best <b data-best="runner.best" data-unit=" m">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/typing.html" data-sfx>
+                    <span class="cab-tag">Homelab &middot; typing</span>
+                    <span class="cab-name">Root Shell</span>
+                    <span class="cab-line">Type real homelab commands for 60 seconds. 35 WPM earns root.</span>
+                    <span class="cab-best">Best <b data-best="typing.best" data-unit=" wpm">–</b></span>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

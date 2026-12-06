@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Sweep | Arcade | Campbell Wright</title>
+    <meta name="description" content="Bug Sweep: check every clean line in a codebase without running into one of its 22 bugs.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/sweep.html">
+    <meta property="og:title" content="Bug Sweep">
+    <meta property="og:description" content="Bug Sweep: check every clean line in a codebase without running into one of its 22 bugs.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="sweep">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Software</b> &middot; arcade</p>
+                <h1>Bug Sweep</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Bugs left</dt><dd data-g="left">22</dd></div>
+                <div><dt>Time</dt><dd data-g="time">0s</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame sweep-frame">
+            <div class="sweep" data-g="board" role="grid" aria-label="Codebase, 16 columns by 10 lines" aria-describedby="game-help"></div>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Code review</p>
+                <h2 data-g="title">Bug Sweep</h2>
+                <p data-g="body">22 bugs hide in this codebase. Check a line to see how many bugs sit next to it, and set a breakpoint where you think one is. Check every clean line to ship.</p>
+                <button class="btn-start" data-g="go">Open the repo</button>
+            </div>
+        </div>
+        <p class="sweep-tools"><button class="sweep-flag" type="button" data-g="flagmode" aria-pressed="false">Breakpoint mode</button></p>
+
+        <div class="game-help" id="game-help">
+            <p>Click to check, right-click to set a breakpoint</p>
+            <p><span class="key">←</span><span class="key">↑</span><span class="key">↓</span><span class="key">→</span> move, <span class="key">Space</span> check, <span class="key">F</span> breakpoint</p>
+            <p>Touch: hold for a breakpoint</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

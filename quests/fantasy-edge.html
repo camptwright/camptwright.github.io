@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Edge | Campbell Wright</title>
+    <meta name="description" content="Fantasy Edge: a self-hosted sports data engine that normalizes odds, props and rosters into one schema and validates its models before trusting them.">
+    <link rel="canonical" href="https://camptwright.com/quests/fantasy-edge.html">
+    <meta property="og:title" content="Fantasy Edge | Campbell Wright">
+    <meta property="og:description" content="Fantasy Edge: a self-hosted sports data engine that normalizes odds, props and rosters into one schema and validates its models before trusting them.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Main quest</span><span class="status active">Active</span></p>
+                <h1>Fantasy Edge</h1>
+                <p class="lede">A sports data engine that pulls odds, player props and rosters from several sources into one PostgreSQL schema, then refuses to trust a model until it has been checked against games that had not happened yet.</p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Started</span><span>Aug 2026</span></li>
+                <li><span>Commits</span><span>160</span></li>
+                <li><span>Tests</span><span>1,000+ test functions</span></li>
+                <li><span>Loot</span><span>FastAPI, Celery, Alembic</span></li>
+                <li><span>Repo</span><span><a href="https://github.com/camptwright/fantasy-edge">github.com/camptwright</a></span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>Every source describes the same games and players a little differently. The goal was one clean schema underneath, and an honest answer to whether any projection is actually any good.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <p>Collectors run as Celery tasks, schema changes go through Alembic migrations, and data-health checks watch what comes in.</p>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">Ingest</span><small>Odds, props and rosters into one schema</small></div>
+                    <div class="tier"><span class="pixel">Model</span><small>Odds math, totals and projection models</small></div>
+                    <div class="tier"><span class="pixel">Prove</span><small>Forecasts captured before games, graded after</small></div>
+                </div>
+                <p class="mt">Forecasts are captured before kickoff and never overwritten or backdated. A model only gets promoted once enough of those captures have been graded, and each fix is written up with the numbers it moved.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Boss fight</h2>
+            <div class="boss">
+                <p class="hp"><span>Stale snapshot</span><span class="bar full"></span></p>
+                <p>Week-two forecasts would not grade even though the final scores were in. Historical collection updated the scored history, but not the older snapshot table that the weekly graders actually read, so three captures stayed blocked.</p>
+                <p><strong>Fix:</strong> refresh both tables from the same requested scoring period, under the existing final-game checks. After a regrade, graded weekly captures went from 4 to 7, and the scoring delay that waits for final stats stayed in place.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Version history</h2>
+            <ol class="changelog">
+                <li><time datetime="2026-08-02">Aug 2, 2026</time><span>Foundation: ORM models and the first migration</span></li>
+                <li><time datetime="2026-09-04">Sep 4, 2026</time><span>Odds and props engine, data-health checks, totals and projection models, NBA, MLB and NHL</span></li>
+                <li><time datetime="2026-09-17">Sep 17, 2026</time><span>NFL week one coverage</span></li>
+                <li><time datetime="2026-09-20">Sep 20, 2026</time><span>Full-stack audit, then a week of remediation</span></li>
+                <li><time datetime="2026-09-29">Sep 29, 2026</time><span>Boss defeated: final snapshots refreshed together</span></li>
+                <li><time datetime="2026-10-12">Oct 12, 2026</time><span>Model evidence and a forecast archive</span></li>
+                <li><time datetime="2026-11-19">Nov 19, 2026</time><span>Stopped running its own cloudflared container</span></li>
+            </ol>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cache Hit | Arcade | Campbell Wright</title>
+    <meta name="description" content="Cache Hit: a memory game. Match 12 pairs of keys in 24 cache lines with as few misses as you can.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/cache.html">
+    <meta property="og:title" content="Cache Hit">
+    <meta property="og:description" content="Cache Hit: a memory game. Match 12 pairs of keys in 24 cache lines with as few misses as you can.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="cache">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Software</b> &middot; arcade</p>
+                <h1>Cache Hit</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Misses</dt><dd data-g="misses">0</dd></div>
+                <div><dt>Time</dt><dd data-g="time">0s</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame board-frame">
+            <div class="memory" data-g="board" role="grid" aria-label="Cache, 6 columns by 4 lines" aria-describedby="game-help"></div>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Cold start</p>
+                <h2 data-g="title">Cache Hit</h2>
+                <p data-g="body">24 cache lines hold 12 pairs of keys. Flip two at a time: a match is a hit and stays warm, anything else is a miss. Fill the cache in 10 misses or fewer.</p>
+                <button class="btn-start" data-g="go">Warm it up</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p>Click a line to flip it</p>
+            <p><span class="key">←</span><span class="key">↑</span><span class="key">↓</span><span class="key">→</span> move, <span class="key">Space</span> flip</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

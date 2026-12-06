@@ -32,3 +32,8 @@ logs/
 *.bak
 *.backup
 
+node_modules/
+dist/
+devlog/*.html
+partials/devlog-list.html
+public/feed.xml

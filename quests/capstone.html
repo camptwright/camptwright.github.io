@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone PCBs | Campbell Wright</title>
+    <meta name="description" content="Two KiCad boards for a Formula SAE Electric driver display: a Raspberry Pi HAT that reads the car's CAN bus, and a driver controls board. Inspect both in 3D.">
+    <link rel="canonical" href="https://camptwright.com/quests/capstone.html">
+    <meta property="og:title" content="Capstone PCBs | Campbell Wright">
+    <meta property="og:description" content="Two KiCad boards for a Formula SAE Electric driver display, viewable in 3D.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Main quest</span><span class="status">Complete</span></p>
+                <h1>Capstone PCBs</h1>
+                <p class="lede">Two boards for a Formula SAE Electric driver display: a Raspberry Pi HAT that reads the car’s CAN bus and runs the Pi off the car’s 12 V, and a small controls board with three buttons and three status lights.</p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Year</span><span>2026</span></li>
+                <li><span>Boards</span><span>2, with 55 parts</span></li>
+                <li><span>Tools</span><span>KiCad 9</span></li>
+                <li><span>Loot</span><span>CAN bus, SPI, buck design</span></li>
+                <li><span>Repo</span><span><a href="https://github.com/camptwright/capstone-pcb-design">github.com/camptwright</a></span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Inspect</h2>
+            <div>
+                <div class="model-bar" role="group" aria-label="Board">
+                    <button class="chip-btn" type="button" data-board="hat" aria-pressed="true">Pi HAT</button>
+                    <button class="chip-btn" type="button" data-board="controls" aria-pressed="false">Driver controls</button>
+                    <button class="chip-btn" type="button" data-flip aria-pressed="false">Flip over</button>
+                </div>
+                <div class="rack-stage model-stage" data-model="pcb" tabindex="0" role="img" aria-label="3D view of the capstone boards. Arrow keys turn it.">
+                    <ul class="rack-fallback" hidden>
+                        <li>Pi HAT: MCP2515 CAN controller, SN65HVD230 transceiver, MP1584 buck converter, 40-pin socket</li>
+                        <li>Driver controls: three buttons, three LEDs, 8-pin Molex harness</li>
+                    </ul>
+                    <div class="rack-hud" aria-live="polite">
+                        <span><span class="unit-name" data-unit-name>Pi HAT</span><br><span data-unit-role></span></span>
+                        <span class="hint">Drag to turn<br>Point at a part</span>
+                    </div>
+                </div>
+                <p class="mt small-note">Built from the KiCad files themselves. A short script reads each board’s outline, traces, pads and parts, and the page draws them.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>The team built <a href="https://github.com/evilspoon13/track-embedded">T.R.A.C.K.</a>, a driver display and telemetry kit for the car: a Raspberry Pi 4 reads the CAN bus, draws a live dashboard on an HDMI touchscreen and logs the data, with a <a href="https://github.com/evilspoon13/track-web">web portal</a> for setting it up. My part was the hardware that connects the Pi to the car.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">CAN</span><small>MCP2515 over SPI, SN65HVD230 on the bus, a jumper for termination</small></div>
+                    <div class="tier"><span class="pixel">Power</span><small>12 V in, fused and polarity-protected, stepped down to 5 V</small></div>
+                    <div class="tier"><span class="pixel">Controls</span><small>Select, record and navigate, on an 8-pin harness</small></div>
+                </div>
+                <p class="mt">The HAT also carries a header for a GPS module and one for the display’s power and touch lines. The controls board has only its buttons and lights on the front; its resistors, capacitors and connector are on the back. Flip it over to see them.</p>
+            </div>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

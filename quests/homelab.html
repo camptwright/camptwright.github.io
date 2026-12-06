@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The homelab | Campbell Wright</title>
+    <meta name="description" content="A multi-host homelab run like production: Docker Compose, Cloudflare Tunnels and Zero Trust Access, monitoring and runbooks.">
+    <link rel="canonical" href="https://camptwright.com/quests/homelab.html">
+    <meta property="og:title" content="The homelab | Campbell Wright">
+    <meta property="og:description" content="A multi-host homelab run like production: Docker Compose, Cloudflare Tunnels and Zero Trust Access, monitoring and runbooks.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                <h1>The homelab</h1>
+                <p class="lede">Four machines at home, run like a small production environment: no open ports, every service in its own Compose project, and runbook entries for the things that broke.</p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Started</span><span>Jul 2026</span></li>
+                <li><span>Commits</span><span>147</span></li>
+                <li><span>Machines</span><span>2 Linux, Mac mini, Pi</span></li>
+                <li><span>Loot</span><span>Docker Compose, Cloudflare</span></li>
+                <li><span>Repo</span><span>Private, walkthrough on request</span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>Run my own services, including most of the quest log, and reach them from anywhere without opening a single port on the home network.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <p>Public traffic arrives through <strong>Cloudflare Tunnels</strong>, with Zero Trust Access policies in front of most apps. Tunnel ingress points at container names, so no service needs a port published on its host.</p>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">Isolate</span><small>Segmented subnets, one Compose project per app</small></div>
+                    <div class="tier"><span class="pixel">Watch</span><small>Prometheus, Loki, Uptime Kuma, alerts via ntfy</small></div>
+                    <div class="tier"><span class="pixel">Recover</span><small>Pinned images, atomic Postgres backups, runbooks</small></div>
+                </div>
+                <p class="mt">Torrent traffic runs through a VPN container with a tested kill switch, and Uptime Kuma monitors are synced from a script instead of clicked together by hand.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Boss fight</h2>
+            <div class="boss">
+                <p class="hp"><span>502 Bad Gateway</span><span class="bar full"></span></p>
+                <p>After a cloudflared container was recreated, every hostname it served returned 502. It had come back on the wrong Docker network and could no longer reach the apps behind it.</p>
+                <p><strong>Fix:</strong> put it back on the right network, then declare network joins in Compose instead of leaving any that only exist on the live server, so a recreated container lands where it should.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Version history</h2>
+            <ol class="changelog">
+                <li><time datetime="2026-07-30">Jul 30, 2026</time><span>First commit</span></li>
+                <li><time datetime="2026-08-01">Aug 1, 2026</time><span>LiteLLM memory limit raised after 512 MB killed it at startup</span></li>
+                <li><time datetime="2026-08-05">Aug 5, 2026</time><span>Atomic Postgres backup script</span></li>
+                <li><time datetime="2026-08-12">Aug 12, 2026</time><span>Capability broker deployed for Adjutant</span></li>
+                <li><time datetime="2026-08-14">Aug 14, 2026</time><span>VPN kill-switch test stack for torrent traffic</span></li>
+                <li><time datetime="2026-08-17">Aug 17, 2026</time><span>Reusable Uptime Kuma monitor sync</span></li>
+                <li><time datetime="2026-09-13">Sep 13, 2026</time><span>Backup and monitor-sync scripts hardened</span></li>
+            </ol>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

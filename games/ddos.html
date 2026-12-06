@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Limit | Arcade | Campbell Wright</title>
+    <meta name="description" content="Rate Limit: shoot down waves of bot requests before they reach the server.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/ddos.html">
+    <meta property="og:title" content="Rate Limit">
+    <meta property="og:description" content="Rate Limit: shoot down waves of bot requests before they reach the server.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="ddos">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Security</b> &middot; arcade</p>
+                <h1>Rate Limit</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Wave</dt><dd data-g="wave">1</dd></div>
+                <div><dt>Health</dt><dd data-g="hp">3</dd></div>
+                <div><dt>Score</dt><dd data-g="score">0</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Traffic anomaly</p>
+                <h2 data-g="title">Rate Limit</h2>
+                <p data-g="body">A botnet is marching on the server. Shoot the requests down before they reach it, and dodge the junk they throw. Red bots are the loud ones. Every wave is faster.</p>
+                <button class="btn-start" data-g="go">Enable rate limiting</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">←</span><span class="key">→</span> or <span class="key">A</span><span class="key">D</span> move</p>
+            <p><span class="key">Space</span> fire</p>
+            <p>Touch: drag to move and fire</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

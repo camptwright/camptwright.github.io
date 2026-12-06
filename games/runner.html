@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI Runner | Arcade | Campbell Wright</title>
+    <meta name="description" content="CI Runner: jump the failing tests and keep the build green as the pipeline speeds up.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/runner.html">
+    <meta property="og:title" content="CI Runner">
+    <meta property="og:description" content="CI Runner: jump the failing tests and keep the build green as the pipeline speeds up.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="runner">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Software</b> &middot; arcade</p>
+                <h1>CI Runner</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Distance</dt><dd data-g="dist">0m</dd></div>
+                <div><dt>Speed</dt><dd data-g="speed">120</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Pipeline started</p>
+                <h2 data-g="title">CI Runner</h2>
+                <p data-g="body">Your commit runs down the pipeline. Jump the failing tests, and hold the jump to go higher. The longer the build stays green, the faster it goes.</p>
+                <button class="btn-start" data-g="go">Push the commit</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">Space</span> or <span class="key">↑</span> jump, hold for higher</p>
+            <p>Tap to jump</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

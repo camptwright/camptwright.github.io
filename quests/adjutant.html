@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjutant | Campbell Wright</title>
+    <meta name="description" content="Adjutant: an agent orchestrator for a homelab, with tiered tool permissions and approvals.">
+    <link rel="canonical" href="https://camptwright.com/quests/adjutant.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                <h1>Adjutant</h1>
+                <p class="lede">
+                    One service that runs LLM agents against my homelab, on a schedule or on request,
+                    without ever letting one do something I haven't approved.
+                </p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Started</span><span>Aug 2026</span></li>
+                <li><span>Commits</span><span>83</span></li>
+                <li><span>Runs on</span><span>Homelab, Docker Compose</span></li>
+                <li><span>Loot</span><span>Python, FastAPI, LiteLLM</span></li>
+                <li><span>Repo</span><span>Private, walkthrough on request</span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>I wanted one place to ask questions about the homelab and get a daily digest of what changed. The hard part wasn't calling a model. It was deciding what a model is allowed to do once it can call tools that touch real machines.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <p>Every tool belongs to a tier, and the runner checks the tier before the call executes, not the model:</p>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">Read-only</span><small>Health checks, feeds, market data</small></div>
+                    <div class="tier"><span class="pixel">Auto</span><small>Safe actions that run on their own</small></div>
+                    <div class="tier"><span class="pixel">Approve</span><small>The task pauses until I approve, then resumes</small></div>
+                </div>
+                <p class="mt">Approved actions execute <strong>exactly once</strong> and are written atomically, so a retry can't run the same action twice. Every task keeps an audit trail and records which model actually served each call.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Boss fight</h2>
+            <div class="boss">
+                <p class="hp"><span>ReadTimeout</span><span class="bar full"></span></p>
+                <p>A rerun of the morning briefing kept dying with <code>httpx.ReadTimeout</code> at 120 seconds. Long non-streaming completions simply needed more than 120 seconds.</p>
+                <p><strong>Fix:</strong> non-streaming agent completions now get a 10-minute timeout.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Version history</h2>
+            <ol class="changelog">
+                <li><time datetime="2026-08-04">Aug 4, 2026</time><span>First run: a shared runner, tool tiers, and infrastructure and markets agents</span></li>
+                <li><time datetime="2026-08-06">Aug 6, 2026</time><span>Approval-tier tasks can pause and resume; briefing sub-agent added</span></li>
+                <li><time datetime="2026-08-08">Aug 8, 2026</time><span>Streaming chat that blocks on approvals; MCP tool discovery</span></li>
+                <li><time datetime="2026-08-12">Aug 12, 2026</time><span>Capability broker: approvals execute once and persist atomically</span></li>
+                <li><time datetime="2026-08-17">Aug 17, 2026</time><span>Briefings classified by category; broker failures alert through ntfy</span></li>
+                <li><time datetime="2026-08-28">Aug 28, 2026</time><span>Deployed as a Compose stack in the homelab</span></li>
+                <li><time datetime="2026-10-12">Oct 12, 2026</time><span>Boss defeated: 10-minute timeout for non-streaming completions</span></li>
+            </ol>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rack &amp; Stack | Arcade | Campbell Wright</title>
+    <meta name="description" content="Rack &amp; Stack: drop each server onto the one below. The overhang is cut off. Fill all 42U.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/stack.html">
+    <meta property="og:title" content="Rack &amp; Stack">
+    <meta property="og:description" content="Rack &amp; Stack: drop each server onto the one below. The overhang is cut off. Fill all 42U.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="stack">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Homelab</b> &middot; arcade</p>
+                <h1>Rack &amp; Stack</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Height</dt><dd data-g="height">0U</dd></div>
+                <div><dt>Perfect</dt><dd data-g="streak">0</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Delivery at the loading dock</p>
+                <h2 data-g="title">Rack & Stack</h2>
+                <p data-g="body">Each server slides along the rails. Drop it on the one below: whatever hangs over the edge is cut off. Three perfect drops in a row win back a little width. Fill all 42U.</p>
+                <button class="btn-start" data-g="go">Start racking</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">Space</span> or tap to drop</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

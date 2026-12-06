@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Root Shell | Arcade | Campbell Wright</title>
+    <meta name="description" content="Root Shell: type real homelab commands as fast as you can for 60 seconds.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.com/games/typing.html">
+    <meta property="og:title" content="Root Shell">
+    <meta property="og:description" content="Root Shell: type real homelab commands as fast as you can for 60 seconds.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="typing">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Homelab</b> &middot; arcade</p>
+                <h1>Root Shell</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>WPM</dt><dd data-g="wpm">0</dd></div>
+                <div><dt>Accuracy</dt><dd data-g="acc">100%</dd></div>
+                <div><dt>Time</dt><dd data-g="time">60s</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame board-frame term-frame">
+            <div class="term" data-g="board">
+                <div class="term-log" data-g="log" aria-hidden="true"></div>
+                <p class="term-target"><span class="term-prompt" aria-hidden="true">$</span> <span data-g="target"></span></p>
+                <label class="term-line"><span class="term-prompt" aria-hidden="true">&gt;</span><span class="sr-only">Type the command</span>
+                    <input data-g="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled></label>
+            </div>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Login</p>
+                <h2 data-g="title">Root Shell</h2>
+                <p data-g="body">60 seconds on the terminal. Type each command exactly as shown; the next one appears as soon as the line matches. 35 words per minute at 95% accuracy earns root.</p>
+                <button class="btn-start" data-g="go">Log in</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p>Type the command shown</p>
+            <p>Mistakes stay red until you fix them</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

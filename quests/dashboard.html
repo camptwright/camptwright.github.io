@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homelab dashboard | Campbell Wright</title>
+    <meta name="description" content="A private Next.js admin console for a homelab, behind Cloudflare Access with JWT verification on every request.">
+    <link rel="canonical" href="https://camptwright.com/quests/dashboard.html">
+    <meta property="og:title" content="Homelab dashboard | Campbell Wright">
+    <meta property="og:description" content="A private Next.js admin console for a homelab, behind Cloudflare Access with JWT verification on every request.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                <h1>Dashboard</h1>
+                <p class="lede">One private console for everything the homelab does: host health, agent runs waiting on approval, the morning briefing, stocks and sports.</p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Started</span><span>Jul 2026</span></li>
+                <li><span>Commits</span><span>136</span></li>
+                <li><span>Auth</span><span>Cloudflare Access</span></li>
+                <li><span>Loot</span><span>Next.js, TypeScript, Drizzle</span></li>
+                <li><span>Repo</span><span>Private, walkthrough on request</span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>I wanted a single place to see and steer the homelab, reachable from anywhere, without adding a login form for someone to attack.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <p>There is no password login. Cloudflare Access sits in front, and Next.js middleware verifies the <strong>signed JWT on every request</strong> against Cloudflare's published keys, so a request that skips Access never gets an answer.</p>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">Systems</span><small>Metrics for every host, not one primary</small></div>
+                    <div class="tier"><span class="pixel">Mission control</span><small>Adjutant runs and inline approvals</small></div>
+                    <div class="tier"><span class="pixel">Briefing</span><small>RSS, classified article by article</small></div>
+                </div>
+                <p class="mt">An Activity page pulls from Loki, Prometheus and Grafana, and the app itself ships with rate limiting and CSRF and CSP hardening.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Boss fight</h2>
+            <div class="boss">
+                <p class="hp"><span>Mixed feeds</span><span class="bar full"></span></p>
+                <p>The briefing sorted whole feeds into categories, so any feed that mixed topics put stories in the wrong place. Adjutant, written in Python, needed the same answers as the TypeScript dashboard.</p>
+                <p><strong>Fix:</strong> classify <strong>each article</strong> with tiered term weights (strong 3, medium 2, weak 1, doubled in the headline), and keep the rules and test fixtures in one shared file that both the TypeScript and Python versions run against.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Version history</h2>
+            <ol class="changelog">
+                <li><time datetime="2026-07-31">Jul 31, 2026</time><span>Started from a fresh Next.js app</span></li>
+                <li><time datetime="2026-08-03">Aug 3, 2026</time><span>Rate limiting, CSRF and CSP hardening</span></li>
+                <li><time datetime="2026-08-09">Aug 9, 2026</time><span>Streaming chat with a model picker and inline approvals</span></li>
+                <li><time datetime="2026-08-12">Aug 12, 2026</time><span>Shows the exact action each approval will run</span></li>
+                <li><time datetime="2026-08-28">Aug 28, 2026</time><span>Deployed in the homelab as a Compose stack</span></li>
+                <li><time datetime="2026-09-11">Sep 11, 2026</time><span>Systems tile shows every host, not just one</span></li>
+                <li><time datetime="2026-09-13">Sep 13, 2026</time><span>Activity page backed by Loki, Prometheus and Grafana</span></li>
+                <li><time datetime="2026-10-12">Oct 12, 2026</time><span>Boss defeated: articles classified one by one</span></li>
+                <li><time datetime="2026-11-19">Nov 19, 2026</time><span>Next.js patched for security advisories</span></li>
+            </ol>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

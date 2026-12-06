@@ -1,0 +1,72 @@
+// Shared plumbing for the arcade games: colours from the page skin, saved bests,
+// the overlay, HUD stats, the frame loop and the Konami cheat. Canvas games draw
+// at 320x180 and are scaled up pixelated by CSS.
+
+export const W = 320, H = 180;
+
+export function setup() {
+    const cv = document.getElementById('game');
+    const g = cv?.getContext?.('2d') || null;
+    const $ = k => document.querySelector(`[data-g="${k}"]`);
+    const ui = { overlay: $('overlay'), speaker: $('speaker'), title: $('title'), body: $('body'), go: $('go'), announce: $('announce') };
+    const store = {
+        get(k, d) { try { return JSON.parse(localStorage.getItem('cw.' + k)) ?? d; } catch { return d; } },
+        set(k, v) { try { localStorage.setItem('cw.' + k, JSON.stringify(v)); } catch {} },
+    };
+
+    const C = {};
+    function palette() {
+        const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        Object.assign(C, { bg: css('--bg'), surface: css('--surface'), surface2: css('--surface-2'), line: css('--line-2'), text: css('--text'), text2: css('--text-2'), text3: css('--text-3'), gold: css('--gold'), ok: css('--ok'), bad: '#c8664f' });
+    }
+    palette();
+    new MutationObserver(palette).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    const game = {
+        cv, g, C, store, ui, cheat: null, sfx: window.cwSfx || {},
+        px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); },
+        text(str, x, y, c, align = 'left', size = 12) {
+            g.font = `${size}px VT323`; g.textAlign = align; g.textBaseline = 'middle';
+            g.fillStyle = c; g.fillText(str, Math.round(x), Math.round(y));
+        },
+        stat(k, v) { const el = $(k); if (el) el.textContent = v; },
+        say(msg) { ui.announce.textContent = msg; },
+        overlay(speaker, title, body, button) {
+            ui.speaker.textContent = speaker; ui.title.textContent = title;
+            ui.body.textContent = body; ui.go.textContent = button;
+            ui.overlay.hidden = false; ui.go.focus();
+        },
+        hide() { ui.overlay.hidden = true; (cv || document.querySelector('[data-g="board"]'))?.focus(); },
+        // Cheated runs never save a best or unlock an achievement.
+        unlock(id) { if (!game.cheat) window.cwUnlock?.(id); },
+        best(key, score, lowerWins = false) {
+            const b = store.get(key, null);
+            if (game.cheat || (!lowerWins && score <= 0)) return false;
+            if (b == null || (lowerWins ? score < b : score > b)) { store.set(key, score); return true; }
+            return false;
+        },
+        cheatNote() { return game.cheat ? ` Cheat on (${game.cheat}): this run doesn't count.` : ''; },
+        // Keys the game should handle: not while typing in the nav, not Enter/Space on a focused button.
+        mine(e) {
+            if (e.target.closest?.('.nav, dialog')) return false;
+            if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a')) return false;
+            return true;
+        },
+        loop(step) {
+            let last = 0;
+            const f = now => { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; step(dt); requestAnimationFrame(f); };
+            (document.fonts?.load('12px VT323') || Promise.resolve()).finally(() => requestAnimationFrame(f));
+        },
+        onCheat(label, fn) {
+            document.addEventListener('cw:konami', e => {
+                e.preventDefault();
+                e.detail.label = label;
+                game.cheat = label;
+                fn?.();
+            });
+        },
+    };
+    ui.go.addEventListener('click', () => game.onGo?.());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) game.onHide?.(); });
+    return game;
+}

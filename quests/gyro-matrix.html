@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyro Matrix Display | Campbell Wright</title>
+    <meta name="description" content="Gyro Matrix Display: Raspberry Pi software for a 64x32 RGB LED matrix with live scores, weather, stocks and now-playing.">
+    <link rel="canonical" href="https://camptwright.com/quests/gyro-matrix.html">
+    <meta property="og:title" content="Gyro Matrix Display | Campbell Wright">
+    <meta property="og:description" content="Gyro Matrix Display: Raspberry Pi software for a 64x32 RGB LED matrix with live scores, weather, stocks and now-playing.">
+    <meta property="og:image" content="https://camptwright.com/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="quest-page">
+        <a class="crumb" href="/#quests">◂ Quest log</a>
+
+        <header class="quest-hero">
+            <div>
+                <p class="quest-kind"><span>Side quest</span><span class="status running">Running</span></p>
+                <h1>Gyro Matrix</h1>
+                <p class="lede">A 64 by 32 RGB LED panel driven by a Raspberry Pi 4B: live scores for my teams, weather, stocks and crypto, what Spotify is playing, and a clock.</p>
+            </div>
+            <ul class="stat-sheet">
+                <li><span>Started</span><span>Nov 2025</span></li>
+                <li><span>Commits</span><span>19</span></li>
+                <li><span>Hardware</span><span>Pi 4B, 64x32 RGB matrix</span></li>
+                <li><span>Loot</span><span>Python, Flask, systemd</span></li>
+                <li><span>Repo</span><span><a href="https://github.com/camptwright/gyro-matrix-display">github.com/camptwright</a></span></li>
+            </ul>
+        </header>
+
+        <section class="chapter">
+            <h2>Objective</h2>
+            <div>
+                <p>Glanceable information without a screen. The constraint is the canvas: 2,048 pixels, where one misplaced column turns a score into a different number.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>How it plays</h2>
+            <div>
+                <p>It runs host-native under systemd instead of in a container. One Flask app owns the display and doubles as the remote control, and a health endpoint reports whether it is alive.</p>
+                <div class="tiers">
+                    <div class="tier"><span class="pixel">Modes</span><small>Sports, weather, stocks, music, clock</small></div>
+                    <div class="tier"><span class="pixel">Remote</span><small>Web UI and a phone PWA</small></div>
+                    <div class="tier"><span class="pixel">Lore</span><small>Named for its first remote, a BLE gyroscope</small></div>
+                </div>
+                <p class="mt">The gyroscope remote was retired in August 2026 in favor of the web UI. The web UI stays on the home network, with no port forwarding.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>The remote</h2>
+            <div>
+                <div class="model-bar">
+                    <button class="chip-btn" type="button" data-xray aria-pressed="false">Look inside</button>
+                </div>
+                <div class="rack-stage model-stage" data-model="remote" tabindex="0" role="img" aria-label="3D view of the gyro remote. Arrow keys turn it.">
+                    <ul class="rack-fallback" hidden>
+                        <li>Black wand-shaped shell, one button on top. Inside: an ESP32-S3 Feather, an external antenna, an MPU6050 gyro board and a lithium-ion cell.</li>
+                    </ul>
+                    <div class="rack-hud" aria-live="polite">
+                        <span><span class="unit-name" data-unit-name>Gyro remote</span><br><span data-unit-role></span></span>
+                        <span class="hint">Drag to turn<br>Point at a part</span>
+                    </div>
+                </div>
+                <p class="mt">The first remote, and where the name comes from. An ESP32-S3 read an MPU6050 gyro 50 times a second, and a flick left, right, up or down went to the Pi over Bluetooth LE as a gesture. One button handled everything else.</p>
+                <p class="small-note">Rebuilt in 3D from the firmware and memory, not from a CAD file.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Boss fight</h2>
+            <div class="boss">
+                <p class="hp"><span>Misread fonts</span><span class="bar full"></span></p>
+                <p>Scores were wrong on the panel even when the data was right. The pixel font was being rendered below its native size, and resampling at that scale misdrew letters and digits, so a B could come out looking like a D.</p>
+                <p><strong>Fix:</strong> switch to native-size bitmap fonts (5x7, 6x9 and 4x6) and only use the 8-pixel arcade font at exactly 8 pixels. The same pass fixed a live-or-final check that was reading the wrong ESPN status field, and wrong team logos.</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <h2>Version history</h2>
+            <ol class="changelog">
+                <li><time datetime="2025-11-16">Nov 16, 2025</time><span>First commit</span></li>
+                <li><time datetime="2025-12-01">Dec 1, 2025</time><span>Working prototype on the panel</span></li>
+                <li><time datetime="2025-12-03">Dec 3, 2025</time><span>Music controls, a favorite-teams page and image and GIF mode</span></li>
+                <li><time datetime="2026-08-16">Aug 16, 2026</time><span>Pi hardening pass and a health endpoint</span></li>
+                <li><time datetime="2026-08-27">Aug 27, 2026</time><span>Gyroscope remote replaced by web UI control, phone remote and CI</span></li>
+                <li><time datetime="2026-09-14">Sep 14, 2026</time><span>Layouts redesigned for the real 64x32 panel</span></li>
+                <li><time datetime="2026-09-30">Sep 30, 2026</time><span>Boss defeated: native-size fonts, right scores, right logos</span></li>
+            </ol>
+        </section>
+
+        <p class="crumb" data-quest-end>Quest complete. <a href="/#quests">Back to the quest log ▸</a></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
