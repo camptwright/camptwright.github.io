@@ -23,6 +23,10 @@ if (model) {
     });
 }
 
+// Filing Late studio list: opens with its own code (see scripts/filing-late.mjs).
+const vault = document.querySelector('[data-vault]');
+if (vault) import('./vault.js').then(m => m.start(vault));
+
 const portrait = document.querySelector('[data-portrait]');
 if (portrait) import('./portrait.js').then(m => m.pixelate(portrait));
 

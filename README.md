@@ -27,6 +27,8 @@ Pushing to `main` builds and deploys through `.github/workflows/deploy.yml` (Git
 | `devlog/posts/` | Devlog posts in Markdown (see below) |
 | `scripts/devlog.mjs` | Builds devlog pages, list and RSS feed |
 | `scripts/pcb.mjs` | Turns a KiCad `.kicad_pcb` into `public/models/*.json` for the 3D board viewer: `node scripts/pcb.mjs board.kicad_pcb public/models/name.json` |
+| `scripts/filing-late.mjs` | Builds the encrypted Filing Late asset list behind the studio code on `quests/filing-late.html`. Pull the game repo, then `FL_CODE='the code' node scripts/filing-late.mjs ../filing-late`. Only the ciphertext (`public/vault/filing-late.json`) is committed; the code is never stored. |
+| `src/vault.js` | Decrypts and shows that list in the browser (PBKDF2 + AES-GCM), with a filter. |
 | `src/` | `main.js` (entry), `site.css`, `site.js` (achievements, skins, sound, Konami), `rack.js` (3D rack), `boot.js` (rack boot screen), `viewer.js` + `pcb.js` + `remote.js` (3D models on quest pages), `portrait.js`, `game.js` (Uptime), `arcade/` (kit + games) |
 | `public/` | Copied as-is: `models/` (board JSON), PDF, headshot, favicon, `og.png`, `CNAME`, robots, sitemap |
 | `tools/og.html` | Dev-only generator for `public/og.png` (open it under `npm run dev`, click Save) |
