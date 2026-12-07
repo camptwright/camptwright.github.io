@@ -94,7 +94,7 @@
 
                 <div class="hinge" aria-hidden="true"><span></span><span></span></div>
 
-                <div class="lcd">
+                <div class="lcd lcd-bottom">
                     <div class="slots" role="group" aria-label="Save files">
                         <button class="slot" aria-pressed="false">
                             <span class="slot-num"><span>File 1</span><span>2022</span></span>
@@ -126,7 +126,7 @@
 
             <div class="quest-main">
                 <article class="quest-card lead">
-                    <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                    <p class="quest-kind"><span class="status running">Running</span></p>
                     <h3 class="quest-name">Adjutant</h3>
                     <p>
                         An agent orchestrator for the homelab. It runs scheduled and on-demand LLM agents, and every
@@ -138,44 +138,44 @@
                         <div class="tier"><span class="pixel">Approve</span><small>Proposed, then waits for me</small></div>
                     </div>
                     <p class="loot"><b>Loot</b> Python, FastAPI, LiteLLM, APScheduler, PostgreSQL, Docker</p>
-                    <a class="quest-cta" href="/quests/adjutant.html" data-sfx>Read the quest ▸</a>
+                    <a class="quest-cta" href="/quests/adjutant.html" data-sfx>Read the quest</a>
                 </article>
 
                 <article class="quest-card">
-                    <p class="quest-kind"><span>Main quest</span><span class="status active">Active</span></p>
+                    <p class="quest-kind"><span class="status active">In progress</span></p>
                     <h3 class="quest-name">Fantasy Edge</h3>
                     <p>A sports data engine that merges odds, props and rosters into one schema. Forecasts are locked before kickoff and graded after, so every model has to prove itself.</p>
                     <p class="loot"><b>Loot</b> FastAPI, Celery, PostgreSQL, 1,000+ tests</p>
-                    <a class="quest-cta" href="/quests/fantasy-edge.html" data-sfx>Read the quest ▸</a>
+                    <a class="quest-cta" href="/quests/fantasy-edge.html" data-sfx>Read the quest</a>
                 </article>
 
                 <article class="quest-card">
-                    <p class="quest-kind"><span>Main quest</span><span class="status">Complete</span></p>
+                    <p class="quest-kind"><span class="status">Complete</span></p>
                     <h3 class="quest-name">Capstone PCBs</h3>
                     <p>Two boards for a Formula SAE Electric driver display: a Pi HAT on the car&rsquo;s CAN bus and a driver controls board. Both are on the quest page in 3D.</p>
                     <p class="loot"><b>Loot</b> KiCad, CAN bus, SPI</p>
-                    <a class="quest-cta" href="/quests/capstone.html" data-sfx>Inspect the boards ▸</a>
+                    <a class="quest-cta" href="/quests/capstone.html" data-sfx>Inspect the boards</a>
                 </article>
             </div>
 
             <div class="quest-row">
                 <article class="quest-card">
-                    <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                    <p class="quest-kind"><span class="status running">Running</span></p>
                     <h3 class="quest-name">Homelab dashboard</h3>
                     <p>A Next.js admin console behind Cloudflare Access. Middleware verifies the signed JWT on every request, so there is no password login to attack.</p>
                     <p class="loot"><b>Loot</b> Next.js, TypeScript, Drizzle, PostgreSQL, Vitest</p>
-                    <a class="quest-cta" href="/quests/dashboard.html" data-sfx>Read the quest ▸</a>
+                    <a class="quest-cta" href="/quests/dashboard.html" data-sfx>Read the quest</a>
                 </article>
 
                 <article class="quest-card">
-                    <p class="quest-kind"><span>Main quest</span><span class="status running">Running</span></p>
+                    <p class="quest-kind"><span class="status running">Running</span></p>
                     <h3 class="quest-name">The homelab itself</h3>
                     <p>Two Linux servers, a Mac mini and a Raspberry Pi on segmented subnets. Public access goes through Cloudflare Tunnels and Zero Trust policies, never open ports, with runbooks for real incidents.</p>
                     <p class="loot"><b>Loot</b> Docker Compose, Cloudflare Tunnel, Linux, Bash</p>
-                    <a class="quest-cta" href="/quests/homelab.html" data-sfx>Read the quest ▸</a>
+                    <a class="quest-cta" href="/quests/homelab.html" data-sfx>Read the quest</a>
                 </article>
                 <article class="quest-card">
-                    <p class="quest-kind"><span>Main quest</span><span class="status active">In progress</span></p>
+                    <p class="quest-kind"><span class="status active">In progress</span></p>
                     <h3 class="quest-name">Filing Late</h3>
                     <p>A co-op first-person game in Godot 4, built movement-first: momentum movement, then peer-hosted networking, then the friend-group chaos on top. It is in design right now, with a roadmap and a build plan.</p>
                     <p class="loot"><b>Loot</b> Godot 4, GDScript</p>
@@ -185,7 +185,7 @@
             <h3 class="side-head" id="side-quests">Side quests</h3>
             <ul class="side-list">
                 <li><span class="name">Monitoring</span><span class="what">Prometheus, Grafana and Loki across every host, alerts routed through Alertmanager and ntfy</span><span class="loot">Prometheus, Grafana, Loki</span><span class="status running">Running</span></li>
-                <li><span class="name">Wellthread</span><span class="what">Self-hosted fitness tracker with Apple Health import and a local-LLM assistant</span><span class="loot">Next.js, Postgres</span><span class="status active">Active</span></li>
+                <li><span class="name">Wellthread</span><span class="what">Self-hosted fitness tracker with Apple Health import and a local-LLM assistant</span><span class="loot">Next.js, Postgres</span><span class="status active">In progress</span></li>
                 <li><span class="name"><a href="https://github.com/camptwright/marketdesk">marketdesk</a></span><span class="what">Portfolio API that serves stale quotes as degraded instead of failing</span><span class="loot">FastAPI</span><span class="status running">Running</span></li>
                 <li><span class="name"><a href="/quests/gyro-matrix.html">Gyro Matrix</a></span><span class="what">Raspberry Pi LED matrix with live scores, weather and now-playing</span><span class="loot">Python, Flask</span><span class="status running">Running</span></li>
                 <li><span class="name"><a href="https://github.com/camptwright/budget-tracker">Budget Tracker</a></span><span class="what">Google Sheets add-on with CSV import and a portfolio tracker</span><span class="loot">Apps Script</span><span class="status">Complete</span></li>
@@ -193,7 +193,7 @@
         </section>
 
         <!-- 4. Skill tree ================================================== -->
-        <section class="screen" id="skills">
+        <section class="screen screen-short" id="skills">
             <div class="screen-head">
                 <h2 class="screen-title">Skill tree</h2>
                 <span class="screen-note">Every node here is used in a quest above</span>

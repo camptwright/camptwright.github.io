@@ -135,10 +135,11 @@
         renderSkins();
         const list = document.querySelector('[data-ach-list]');
         if (!list) return;
-        list.innerHTML = Object.entries(ACH).map(([id, [t, d]]) => {
-            const has = got.has(id);
-            return `<li class="${has ? 'got' : ''}"><span class="ico" aria-hidden="true">${has ? '★' : '?'}</span><span><span class="t">${has ? t : 'Locked'}</span><br><span class="d">${has ? d : '???'}</span></span></li>`;
-        }).join('');
+        // Earned ones get a row each; the rest share one compact strip so the list stays short.
+        const hidden = Object.keys(ACH).filter(id => !got.has(id)).length;
+        list.innerHTML = Object.entries(ACH).filter(([id]) => got.has(id)).map(([, [t, d]]) =>
+            `<li class="got"><span class="ico" aria-hidden="true">★</span><span><span class="t">${t}</span><br><span class="d">${d}</span></span></li>`
+        ).join('') + (hidden ? `<li class="ach-locked"><span class="ach-tiles" aria-hidden="true">${'<i></i>'.repeat(hidden)}</span><span class="d">${hidden} still hidden</span></li>` : '');
     }
 
     function unlock(id) {
