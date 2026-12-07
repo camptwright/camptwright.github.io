@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from 'nod
 import { resolve, basename } from 'node:path';
 import { marked } from 'marked';
 
-const SITE = 'https://camptwright.com';
+const SITE = 'https://camptwright.github.io';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function parse(file) {

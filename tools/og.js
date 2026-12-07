@@ -50,7 +50,7 @@ async function draw() {
     g.fillStyle = '#5a4c24'; g.fillRect(64, 530, 196, 50);
     g.fillStyle = C.gold; g.fillRect(64, 526, 196, 48);
     g.font = '34px VT323'; g.fillStyle = C.bg; g.fillText('Press start', 84, 560);
-    g.fillStyle = C.text3; g.fillText('camptwright.com', 292, 560);
+    g.fillStyle = C.text3; g.fillText('camptwright.github.io', 292, 560);
 
     // Scanlines
     g.fillStyle = 'rgba(0,0,0,0.16)';

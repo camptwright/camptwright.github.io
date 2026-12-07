@@ -1,23 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://camptwright.com/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
-  <url><loc>https://camptwright.com/resume.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://camptwright.com/quests/adjutant.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://camptwright.com/quests/dashboard.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://camptwright.com/quests/homelab.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://camptwright.com/quests/fantasy-edge.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://camptwright.com/quests/gyro-matrix.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://camptwright.com/quests/capstone.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
-  <url><loc>https://camptwright.com/quests/filing-late.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
-  <url><loc>https://camptwright.com/play.html</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
-  <url><loc>https://camptwright.com/arcade.html</loc></url>
-  <url><loc>https://camptwright.com/games/snake.html</loc></url>
-  <url><loc>https://camptwright.com/games/stack.html</loc></url>
-  <url><loc>https://camptwright.com/games/sweep.html</loc></url>
-  <url><loc>https://camptwright.com/games/ports.html</loc></url>
-  <url><loc>https://camptwright.com/games/ping.html</loc></url>
-  <url><loc>https://camptwright.com/games/cache.html</loc></url>
-  <url><loc>https://camptwright.com/games/ddos.html</loc></url>
-  <url><loc>https://camptwright.com/games/runner.html</loc></url>
-  <url><loc>https://camptwright.com/games/typing.html</loc></url>
+  <url><loc>https://camptwright.github.io/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://camptwright.github.io/resume.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://camptwright.github.io/quests/adjutant.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://camptwright.github.io/quests/dashboard.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://camptwright.github.io/quests/homelab.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://camptwright.github.io/quests/fantasy-edge.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://camptwright.github.io/quests/gyro-matrix.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://camptwright.github.io/quests/capstone.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://camptwright.github.io/quests/filing-late.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
 </urlset>

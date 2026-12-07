@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://camptwright.com/sitemap.xml
+Sitemap: https://camptwright.github.io/sitemap.xml

@@ -7,7 +7,7 @@
 // force: play even if already seen or reduced motion is on (the preview page uses it).
 // ready: the rack is already on screen, so don't wait for it.
 const WORD = 'CAMP.DEV';
-const MARK = 'camptwright.com';
+const MARK = 'camptwright.github.io';
 
 export function boot(stage, { force = false, ready: isReady = false } = {}) {
     if (!stage) return;
