@@ -10,6 +10,16 @@ const COMMANDS = [
     'ssh pi', 'sudo apt upgrade', 'ls -la', 'grep -rn TODO src', 'kubectl get pods',
     'docker network ls', 'uptime', 'ping -c 3 1.1.1.1', 'free -m', 'ip addr', 'make test',
 ];
+const LONG = [
+    'docker compose -f media.yml logs --tail 50', 'rsync -avz ./backups/ pi:/mnt/usb/', 'openssl rand -hex 32',
+    'git log --oneline --graph -n 20', 'journalctl -p err --since today', 'sudo ufw status numbered',
+];
+// Per difficulty, which commands come up: short ones, all of them, or long ones.
+const POOLS = {
+    easy: COMMANDS.filter(c => c.length <= 14),
+    normal: COMMANDS,
+    hard: [...COMMANDS.filter(c => c.length >= 16), ...LONG],
+};
 const SECONDS = 60;
 
 export function start() {
@@ -21,7 +31,8 @@ export function start() {
 
     const pick = () => {
         let c;
-        do c = COMMANDS[Math.random() * COMMANDS.length | 0]; while (c === S?.cmd);
+        const pool = k.tune(POOLS);
+        do c = pool[Math.random() * pool.length | 0]; while (c === S?.cmd);
         return c;
     };
 
@@ -111,6 +122,7 @@ export function start() {
         if (e.key === 'Escape') input.blur();
     });
 
+    k.difficulty('typing', () => { reset(); k.stat('best', k.bestOf('typing.best')); });
     reset();
-    k.stat('best', k.store.get('typing.best', null) ?? '–');
+    k.stat('best', k.bestOf('typing.best'));
 }

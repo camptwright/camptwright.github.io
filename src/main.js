@@ -42,6 +42,9 @@ const GAMES = {
     ping: () => import('./arcade/ping.js').then(m => m.start()),
     cache: () => import('./arcade/cache.js').then(m => m.start()),
     ddos: () => import('./arcade/ddos.js').then(m => m.start()),
+    balance: () => import('./arcade/balance.js').then(m => m.start()),
+    patch: () => import('./arcade/patch.js').then(m => m.start()),
+    blink: () => import('./arcade/blink.js').then(m => m.start()),
     runner: () => import('./arcade/runner.js').then(m => m.start()),
     typing: () => import('./arcade/typing.js').then(m => m.start()),
 };

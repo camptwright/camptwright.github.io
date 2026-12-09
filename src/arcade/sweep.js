@@ -3,13 +3,15 @@
 // Built from real buttons, so it works with a keyboard and a screen reader.
 import { setup } from './kit.js';
 
-const COLS = 16, ROWS = 10, BUGS = 22;
+const COLS = 16, ROWS = 10;
+const BUG_COUNT = { easy: 14, normal: 22, hard: 32 };
 
 export function start() {
     const k = setup();
     const board = document.querySelector('[data-g="board"]');
     const flagBtn = document.querySelector('[data-g="flagmode"]');
     let S, cells = [], timer = 0;
+    const BUGS = () => k.tune(BUG_COUNT);
 
     const idx = (x, y) => y * COLS + x;
     const around = i => {
@@ -56,7 +58,7 @@ export function start() {
     function seed(safe) {
         const keep = new Set([safe, ...around(safe)]);
         let n = 0;
-        while (n < BUGS) {
+        while (n < BUGS()) {
             const i = Math.random() * COLS * ROWS | 0;
             if (!S.bug[i] && !keep.has(i)) { S.bug[i] = true; n++; }
         }
@@ -127,7 +129,7 @@ export function start() {
     }
 
     function hud() {
-        k.stat('left', BUGS - S.flag.filter(Boolean).length);
+        k.stat('left', BUGS() - S.flag.filter(Boolean).length);
         k.stat('time', `${Math.floor(S.t)}s`);
     }
 
@@ -179,8 +181,9 @@ export function start() {
         hud();
     });
 
+    const showBest = () => { const b = k.bestOf('sweep.best', null); k.stat('best', b == null ? '–' : `${b}s`); };
     build();
+    k.difficulty('sweep', () => { reset(); showBest(); });
     reset();
-    const b = k.store.get('sweep.best', null);
-    k.stat('best', b == null ? '–' : `${b}s`);
+    showBest();
 }

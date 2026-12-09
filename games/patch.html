@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patch Panel | Arcade | Campbell Wright</title>
+    <meta name="description" content="Patch Panel: turn the cable tiles until every server is patched back to the core switch. Five boards, timed.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/patch.html">
+    <meta property="og:title" content="Patch Panel">
+    <meta property="og:description" content="Patch Panel: turn the cable tiles until every server is patched back to the core switch. Five boards, timed.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="patch">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Homelab</b> &middot; arcade</p>
+                <h1>Patch Panel</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Board</dt><dd data-g="board">1/5</dd></div>
+                <div><dt>Turns</dt><dd data-g="moves">0</dd></div>
+                <div><dt>Time</dt><dd data-g="time">0s</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Cables everywhere</p>
+                <h2 data-g="title">Patch Panel</h2>
+                <p data-g="body">The core switch is on the left. Turn tiles until every server is patched back to it with no loose ends; patched cable turns gold. Five boards, and the clock runs across all of them.</p>
+                <button class="btn-start" data-g="go">Start patching</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p>Click or tap a tile to turn it</p>
+            <p>Right-click turns it back</p>
+            <p><span class="key">←</span><span class="key">↑</span><span class="key">↓</span><span class="key">→</span> move, <span class="key">Space</span> turn, <span class="key">Q</span> turn back</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

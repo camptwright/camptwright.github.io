@@ -10,22 +10,39 @@ const ROWS = [
     ['53', '123', '161', '389', '636', '993', '995', '587'],
 ];
 const PY = 166, PH = 4, BALL = 3;
+// Levels: one character per port. o = open (1 hit), H = exposed (2), X = armoured (3), . = closed already.
+const LEVELS = [
+    { name: 'Home router', map: ['HHHHHHHH', 'oooooooo', 'oooooooo', 'oooooooo'] },
+    { name: 'Office LAN', map: ['oHooooHo', 'oooooooo', 'HoHooHoH', 'o.oooo.o'] },
+    { name: 'Production', map: ['XHHHHHHX', 'HooooooH', 'HoXooXoH', 'oo.oo.oo'] },
+];
+const HP = { o: 1, H: 2, X: 3 };
+// Per difficulty: paddle width, base probe speed, breaches allowed.
+const TUNE = { easy: { pad: 56, v: 110, lives: 5 }, normal: { pad: 44, v: 130, lives: 3 }, hard: { pad: 34, v: 150, lives: 2 } };
 
 export function start() {
     const k = setup();
     const { C, px } = k;
     let S;
-    const padW = () => (k.cheat ? 76 : 44);
+    const T = () => k.tune(TUNE);
+    const padW = () => (k.cheat ? 76 : T().pad);
 
     function reset() {
-        S = {
-            mode: 'ready', lives: 3, score: 0, px: W / 2, held: true, keys: {}, pointer: null,
-            ball: { x: W / 2, y: PY - BALL, vx: 0, vy: 0 },
-            bricks: ROWS.flatMap((row, r) => row.map((label, c) => ({ x: X0 + c * (BW + GAP), y: Y0 + r * (BH + GAP), label, hard: r === 0, hp: r === 0 ? 2 : 1, alive: true }))),
-        };
+        S = { mode: 'ready', lives: T().lives, score: 0, px: W / 2, keys: {}, pointer: null };
+        level(0);
+    }
+    function level(n) {
+        S.level = n; S.held = true; S.banner = n ? 1.6 : 0;
+        S.ball = { x: W / 2, y: PY - BALL, vx: 0, vy: 0 };
+        S.bricks = ROWS.flatMap((row, r) => row.map((label, c) => {
+            const ch = LEVELS[n].map[r][c];
+            return { x: X0 + c * (BW + GAP), y: Y0 + r * (BH + GAP), label, hard: ch !== 'o', hp: HP[ch] ?? 0, max: HP[ch] ?? 0, alive: ch in HP };
+        }));
+        S.total = open();
+        k.stat('level', n + 1);
     }
     const open = () => S.bricks.filter(b => b.alive).length;
-    const speed = () => 130 + (ROWS.length * COLS - open()) * 2.2;
+    const speed = () => T().v + S.level * 10 + (S.total - open()) * 2.2;
 
     function launch() {
         if (S.mode !== 'run' || !S.held) return;
@@ -72,7 +89,7 @@ export function start() {
                 br.hp--;
                 if (br.hp <= 0) {
                     br.alive = false;
-                    S.score += br.hard ? 25 : 10;
+                    S.score += br.max * 10 + (br.max > 1 ? 5 : 0);
                     k.sfx.fixed?.();
                     k.say(`Port ${br.label} closed`);
                 } else k.sfx.select?.();
@@ -81,7 +98,10 @@ export function start() {
                 b.vx *= v / m; b.vy *= v / m;
                 break;
             }
-            if (!open()) return over(true);
+            if (!open()) {
+                if (S.level + 1 < LEVELS.length) { S.score += 50; k.sfx.fixed?.(); level(S.level + 1); k.say(`Level ${S.level + 1}: ${LEVELS[S.level].name}`); return; }
+                return over(true);
+            }
         }
 
         if (b.y > H) {
@@ -98,8 +118,8 @@ export function start() {
         if (k.best('ports.best', S.score)) k.stat('best', S.score);
         if (won) k.unlock('hardened');
         k.overlay(won ? 'Scan complete' : 'Compromised', won ? 'Nothing listening' : 'Breach',
-            won ? `Every port closed with ${S.lives} ${S.lives === 1 ? 'breach' : 'breaches'} to spare. ${S.score} points.${k.cheatNote()}`
-                : `${open()} ports still open. ${S.score} points.${k.cheatNote()}`, 'Harden again');
+            won ? `All three networks hardened with ${S.lives} ${S.lives === 1 ? 'breach' : 'breaches'} to spare. ${S.score} points.${k.cheatNote()}`
+                : `Breached on level ${S.level + 1} (${LEVELS[S.level].name}) with ${open()} ports still open. ${S.score} points.${k.cheatNote()}`, 'Harden again');
     }
 
     function draw() {
@@ -109,6 +129,7 @@ export function start() {
             const hard = br.hp > 1;
             px(br.x, br.y, BW, BH, hard ? C.gold : C.surface2);
             px(br.x, br.y + BH - 1, BW, 1, hard ? C.bg : C.line);
+            if (br.hp > 2) { px(br.x + 1, br.y + 1, BW - 2, 1, C.bg); px(br.x + 1, br.y + BH - 3, BW - 2, 1, C.bg); }
             k.text(br.label, br.x + BW / 2, br.y + BH / 2, hard ? C.bg : C.text2, 'center');
         });
         // Firewall paddle
@@ -120,10 +141,11 @@ export function start() {
         // Lives
         for (let i = 0; i < S.lives; i++) px(W - 12 - i * 8, H - 6, 5, 3, C.text3);
         if (S.held && S.mode === 'run') k.text('space or tap to launch', W / 2, 120, C.text3, 'center');
+        if (S.banner > 0) k.text(`Level ${S.level + 1}: ${LEVELS[S.level].name}`, W / 2, 104, C.gold, 'center', 16);
     }
 
     k.loop(dt => {
-        if (S.mode === 'run') { update(dt); k.stat('open', open()); k.stat('lives', S.lives); k.stat('score', S.score); }
+        if (S.mode === 'run') { if (S.banner > 0) S.banner -= dt; update(dt); k.stat('open', open()); k.stat('lives', S.lives); k.stat('score', S.score); }
         draw();
     });
 
@@ -150,6 +172,8 @@ export function start() {
     k.cv.addEventListener('pointermove', e => { if (S.mode === 'run') S.pointer = toX(e); });
     k.cv.addEventListener('pointerdown', e => { if (S.mode !== 'run') return; S.pointer = toX(e); launch(); });
 
+    k.difficulty('ports', () => { reset(); k.stat('best', k.bestOf('ports.best')); k.stat('lives', S.lives); });
     reset();
-    k.stat('best', k.store.get('ports.best', null) ?? '–');
+    k.stat('best', k.bestOf('ports.best'));
+    k.stat('lives', S.lives);
 }

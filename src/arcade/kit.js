@@ -34,12 +34,40 @@ export function setup() {
         overlay(speaker, title, body, button) {
             ui.speaker.textContent = speaker; ui.title.textContent = title;
             ui.body.textContent = body; ui.go.textContent = button;
+            if (game.diffBox) game.diffBox.hidden = speaker === 'Paused';   // no switching mid-run
             ui.overlay.hidden = false; ui.go.focus();
         },
+        // The saved best for the current difficulty, or a dash.
+        bestOf(base, d = '–') { return store.get(game.key(base), null) ?? d; },
         hide() { ui.overlay.hidden = true; (cv || document.querySelector('[data-g="board"]'))?.focus(); },
-        // Cheated runs never save a best or unlock an achievement.
-        unlock(id) { if (!game.cheat) window.cwUnlock?.(id); },
+        // Difficulty: Easy / Normal / Hard, picked on the start screen and saved per game.
+        // Normal keeps the original best-score key, so older saves still count.
+        diff: 'normal',
+        tune(t) { return t[game.diff] ?? t.normal; },
+        key(base) { return game.diff === 'normal' ? base : `${base}.${game.diff}`; },
+        difficulty(id, onChange) {
+            game.diff = store.get(`${id}.diff`, 'normal');
+            const box = document.createElement('div');
+            box.className = 'diff-pick';
+            box.setAttribute('role', 'group');
+            box.setAttribute('aria-label', 'Difficulty');
+            box.innerHTML = ['easy', 'normal', 'hard'].map(d =>
+                `<button type="button" data-diff="${d}" aria-pressed="${d === game.diff}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('');
+            ui.go.before(box);
+            box.addEventListener('click', e => {
+                const d = e.target.closest('[data-diff]')?.dataset.diff;
+                if (!d || d === game.diff) return;
+                game.diff = d; store.set(`${id}.diff`, d);
+                box.querySelectorAll('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.dataset.diff === d));
+                game.sfx.select?.();
+                onChange?.(d);
+            });
+            game.diffBox = box;
+        },
+        // Cheated and Easy runs never unlock an achievement; cheated runs never save a best.
+        unlock(id) { if (!game.cheat && game.diff !== 'easy') window.cwUnlock?.(id); },
         best(key, score, lowerWins = false) {
+            key = game.key(key);
             const b = store.get(key, null);
             if (game.cheat || (!lowerWins && score <= 0)) return false;
             if (b == null || (lowerWins ? score < b : score > b)) { store.set(key, score); return true; }

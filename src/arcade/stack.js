@@ -5,25 +5,27 @@ import { setup, W, H } from './kit.js';
 const UH = 4, RACK_U = 42;
 const RX0 = 96, RX1 = 224;               // inner rails
 const FLOOR = H - 6;                     // bottom of unit 0
-const START_W = 64, SNAP = 2;
+// Per difficulty: starting width, rail speed (base + per unit) and how close counts as perfect.
+const TUNE = { easy: { w: 80, v: 55, dv: 3.5, snap: 3 }, normal: { w: 64, v: 70, dv: 4.5, snap: 2 }, hard: { w: 52, v: 85, dv: 5.5, snap: 1 } };
 const unitY = n => FLOOR - (n + 1) * UH;
 
 export function start() {
     const k = setup();
     const { C, px } = k;
     let S;
+    const T = () => k.tune(TUNE);
 
     function reset() {
-        S = { mode: 'ready', units: [], x: RX0, w: START_W, dir: 1, streak: 0, bestStreak: 0, debris: [], flash: 0 };
+        S = { mode: 'ready', units: [], x: RX0, w: T().w, dir: 1, streak: 0, bestStreak: 0, debris: [], flash: 0 };
     }
-    const speed = () => (70 + S.units.length * 4.5) * (k.cheat ? 0.5 : 1);
+    const speed = () => (T().v + S.units.length * T().dv) * (k.cheat ? 0.5 : 1);
 
     function drop() {
         if (S.mode !== 'run') return;
         const n = S.units.length;
         const below = n ? S.units[n - 1] : { x: RX0, w: RX1 - RX0 };
         let x = S.x, w = S.w;
-        if (n && Math.abs(x - below.x) <= SNAP) { x = below.x; S.streak++; S.flash = 0.25; k.sfx.fixed?.(); }
+        if (n && Math.abs(x - below.x) <= T().snap) { x = below.x; S.streak++; S.flash = 0.25; k.sfx.fixed?.(); }
         else if (n) S.streak = 0;
         const l = Math.max(x, below.x), r = Math.min(x + w, below.x + below.w);
         if (r - l <= 0) {
@@ -34,7 +36,7 @@ export function start() {
         if (x + w > r) S.debris.push({ x: r, y: unitY(n), w: x + w - r, vy: 0 });
         // Three perfect drops in a row earn back a little width.
         let nw = r - l;
-        if (S.streak && S.streak % 3 === 0) nw = Math.min(START_W, nw + 4);
+        if (S.streak && S.streak % 3 === 0) nw = Math.min(T().w, nw + 4);
         S.units.push({ x: l, w: nw, led: Math.random() < 0.5 });
         S.bestStreak = Math.max(S.bestStreak, S.streak);
         k.sfx.select?.();
@@ -116,7 +118,8 @@ export function start() {
     });
     k.cv.addEventListener('pointerdown', e => { e.preventDefault(); drop(); });
 
+    const showBest = () => { const b = k.bestOf('stack.best', null); k.stat('best', b == null ? '–' : `${b}U`); };
+    k.difficulty('stack', () => { reset(); showBest(); });
     reset();
-    const b = k.store.get('stack.best', null);
-    k.stat('best', b == null ? '–' : `${b}U`);
+    showBest();
 }

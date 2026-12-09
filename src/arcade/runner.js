@@ -3,14 +3,19 @@
 import { setup, W, H } from './kit.js';
 
 const GROUND = 150, PX = 40, PWID = 8, PHGT = 10;
+// Per difficulty: starting speed, speed-up per second, top speed.
+const TUNE = { easy: { v: 100, dv: 3, max: 250 }, normal: { v: 120, dv: 4, max: 300 }, hard: { v: 145, dv: 5, max: 340 } };
+// The pipeline's stages, by distance. Each one names the level you're on.
+const STAGES = [[0, 'Lint'], [150, 'Unit tests'], [400, 'Integration'], [700, 'Build'], [1000, 'Deploy']];
 
 export function start() {
     const k = setup();
     const { C, px } = k;
     let S;
+    const T = () => k.tune(TUNE);
 
     function reset() {
-        S = { mode: 'ready', y: GROUND - PHGT, vy: 0, hold: false, obs: [], gap: 1.2, dist: 0, t: 0, speed: 120, scroll: 0, landed: true };
+        S = { mode: 'ready', y: GROUND - PHGT, vy: 0, hold: false, obs: [], gap: 1.2, dist: 0, t: 0, speed: T().v, stage: 0, banner: 0, scroll: 0, landed: true };
     }
     const gravity = () => (k.cheat ? 520 : 900);
 
@@ -22,7 +27,7 @@ export function start() {
 
     function update(dt) {
         S.t += dt;
-        S.speed = Math.min(300, 120 + S.t * 4);
+        S.speed = Math.min(T().max, T().v + S.t * T().dv);
         S.dist += S.speed * dt / 10;
         S.scroll += S.speed * dt;
 
@@ -44,6 +49,10 @@ export function start() {
             if (o.x < PX + PWID - 1 && o.x + o.w > PX + 1 && S.y + PHGT > GROUND - o.h + 1) over();
             return o.x + o.w > -4;
         });
+        const st = STAGES.findLastIndex(([m]) => S.dist >= m);
+        if (st !== S.stage) { S.stage = st; S.banner = 1.4; k.sfx.select?.(); k.say(`Stage: ${STAGES[st][1]}`); }
+        if (S.banner > 0) S.banner -= dt;
+        k.stat('stage', STAGES[S.stage][1]);
         if (S.dist >= 1000 && !S.badge) { S.badge = true; k.unlock('greenbuild'); k.sfx.trophy?.(); k.say('1000 metres: green build'); }
     }
 
@@ -55,7 +64,7 @@ export function start() {
         if (k.best('runner.best', d)) k.stat('best', `${d}m`);
         k.say(`Build failed at ${d} metres`);
         k.overlay('Build failed', d >= 1000 ? 'Green for a long time' : 'Red build',
-            `A failing test stopped the pipeline at ${d} m.${k.cheatNote()}`, 'Re-run the job');
+            `A failing test stopped the pipeline at ${d} m, in ${STAGES[S.stage][1]}.${k.cheatNote()}`, 'Re-run the job');
     }
 
     function draw() {
@@ -68,6 +77,7 @@ export function start() {
             for (let y = GROUND - h + 4; y < GROUND - 4; y += 6) px(x + 4, y, 2, 1, (i + y) % 3 ? C.surface2 : C.text3);
         }
         px(0, GROUND, W, 1, C.line);
+        if (S.banner > 0) k.text(`Stage: ${STAGES[S.stage][1]}`, W / 2, 24, C.gold, 'center', 16);
         for (let x = -(S.scroll % 12); x < W; x += 12) px(x, GROUND + 4, 6, 1, C.surface2);
         // Failing tests
         S.obs.forEach(o => {
@@ -106,7 +116,8 @@ export function start() {
     k.cv.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
     addEventListener('pointerup', () => { if (S) S.hold = false; });
 
+    const showBest = () => { const b = k.bestOf('runner.best', null); k.stat('best', b == null ? '–' : `${b}m`); };
+    k.difficulty('runner', () => { reset(); showBest(); });
     reset();
-    const b = k.store.get('runner.best', null);
-    k.stat('best', b == null ? '–' : `${b}m`);
+    showBest();
 }

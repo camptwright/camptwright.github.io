@@ -27,6 +27,7 @@
         trophy() { if (soundOn) [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.12)); },
         fail()   { if (soundOn) { tone(220, 0, 0.08, 0.03); tone(165, 0.08, 0.12, 0.03); } },
         fixed()  { if (soundOn) { tone(784, 0, 0.05, 0.025); tone(1175, 0.05, 0.08, 0.025); } },
+        note(f)  { if (soundOn) tone(f, 0, 0.22, 0.03); },
         boot()   { if (soundOn) { tone(1047, 0, 0.09, 0.03); tone(1397, 0.09, 0.09, 0.03); tone(2093, 0.18, 0.5, 0.025); } },
     };
     window.cwSfx = sfx;
@@ -195,7 +196,7 @@
         const keys = [['ArrowUp', '\u2191', 'Up'], ['ArrowDown', '\u2193', 'Down'], ['ArrowLeft', '\u2190', 'Left'], ['ArrowRight', '\u2192', 'Right'], ['b', 'B', 'B'], ['a', 'A', 'A']];
         lock.innerHTML = `<p class="speaker">Insert coin</p>
             <h1>The arcade is locked</h1>
-            <p>Ten games about servers, bugs and on-call shifts are behind this door. The oldest cheat code in gaming opens it. Type it on any page, or tap it in below.</p>
+            <p>Thirteen games about servers, bugs and on-call shifts are behind this door. The oldest cheat code in gaming opens it. Type it on any page, or tap it in below.</p>
             <div class="code-lights" aria-hidden="true">${code.map(() => '<span data-code-light></span>').join('')}</div>
             <div class="code-pad" role="group" aria-label="Code pad">${keys.map(([k, label, name]) =>
                 `<button type="button" class="pad-key${k.length === 1 ? ' pad-ab' : ''}${k === 'b' ? ' pad-gap' : ''}" data-pad="${k}" aria-label="${name}">${label}</button>`).join('')}</div>
@@ -206,7 +207,7 @@
     function openArcade() {
         root.classList.remove('arcade-locked');
         document.querySelector('.arcade-lock')?.remove();
-        notify('Arcade unlocked', 'Ten games, and the code is a cheat in each');
+        notify('Arcade unlocked', 'Thirteen games, and the code is a cheat in each');
         document.dispatchEvent(new Event('cw:arcade-open'));
     }
 
@@ -236,7 +237,7 @@
         cheatDialog.querySelector('[data-cheat-body]').textContent = (on
             ? 'Handheld skin on. Enter the code again to switch it off.'
             : 'Handheld skin off. Enter the code again to bring it back.')
-            + ' Ten games are waiting, and the code works as a cheat inside each one.';
+            + ' Thirteen games are waiting, and the code works as a cheat inside each one.';
         if (!cheatDialog.open) cheatDialog.showModal();
         cheatDialog.querySelector('.btn-start').focus();
     }

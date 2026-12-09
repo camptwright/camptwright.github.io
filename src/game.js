@@ -2,12 +2,16 @@
 // tunnel to six services. Services warn, then go down; restarting drops traffic
 // for a moment, so timing matters. Drawn at 320x180 and scaled up pixelated.
 
+import { setup } from './arcade/kit.js';
+
 const W = 320, H = 180, SHIFT = 90;
+// Per difficulty: how often services fail, how fast traffic grows, and the warning time.
+const TUNE = { easy: { fail: 0.65, traffic: 0.8, warn: 2.2 }, normal: { fail: 1, traffic: 1, warn: 1.6 }, hard: { fail: 1.45, traffic: 1.2, warn: 1.1 } };
 const SERVICES = ['adjutant', 'dashboard', 'grafana', 'jellyfin', 'kuma', 'wellthread'];
 const laneY = i => 26 + i * 24;
 const TUNNEL = { x0: 118, x1: 150, y0: 12, y1: 160 };
 const SVC_X = 232;
-const WARN_S = 1.6, RESTART_S = 0.9, TUNNEL_RESTART_S = 1.4;
+const RESTART_S = 0.9, TUNNEL_RESTART_S = 1.4;
 
 export function startGame() {
     const cv = document.getElementById('game');
@@ -15,6 +19,10 @@ export function startGame() {
     const $ = k => document.querySelector(`[data-g="${k}"]`);
     const ui = { uptime: $('uptime'), time: $('time'), incidents: $('incidents'), best: $('best'), overlay: $('overlay'), title: $('title'), speaker: $('speaker'), body: $('body'), go: $('go'), announce: $('announce') };
     const sfx = window.cwSfx || {};
+    // Only the difficulty picker comes from the shared kit; Uptime predates it.
+    const k = setup();
+    const T = () => k.tune(TUNE);
+    const WARN = () => T().warn;
     const store = {
         get(k, d) { try { return JSON.parse(localStorage.getItem('cw.' + k)) ?? d; } catch { return d; } },
         set(k, v) { try { localStorage.setItem('cw.' + k, JSON.stringify(v)); } catch {} },
@@ -41,13 +49,14 @@ export function startGame() {
         };
     }
     reset();
-    ui.best.textContent = store.get('uptime.best', null) != null ? store.get('uptime.best') + '%' : '–';
+    const showBest = () => { const b = store.get(k.key('uptime.best'), null); ui.best.textContent = b != null ? b + '%' : '–'; };
+    showBest();
 
     // ---------------------------------------------------------------- Rules
-    const rate = t => (2.5 + t * 0.06) * (S.spike > 0 ? 2 : 1);
+    const rate = t => (2.5 + t * 0.06) * T().traffic * (S.spike > 0 ? 2 : 1);
     const speed = t => 55 + t * 0.5;
-    const failRate = t => 0.012 + t * 0.0007;
-    const tunnelRate = t => (t > 15 ? 0.006 : 0);
+    const failRate = t => (0.012 + t * 0.0007) * T().fail;
+    const tunnelRate = t => (t > 15 ? 0.006 * T().fail : 0);
 
     function say(msg) {
         if (S.t - S.lastAnnounce < 1) return;
@@ -90,19 +99,19 @@ export function startGame() {
 
         // Cheat: warnings restart themselves.
         if (cheat) {
-            S.svc.forEach((s, i) => { if (s.state === 'warn' && s.timer < WARN_S - 0.3) restart(i); });
-            if (S.tunnel.state === 'warn' && S.tunnel.timer < WARN_S - 0.3) restartTunnel();
+            S.svc.forEach((s, i) => { if (s.state === 'warn' && s.timer < WARN() - 0.3) restart(i); });
+            if (S.tunnel.state === 'warn' && S.tunnel.timer < WARN() - 0.3) restartTunnel();
         }
 
         // Service lifecycle: up -> warn -> down; restart -> up
         S.svc.forEach(s => {
             s.flash = Math.max(0, s.flash - dt);
-            if (s.state === 'up' && Math.random() < failRate(t) * dt) { s.state = 'warn'; s.timer = WARN_S; s.since = t; S.incidents++; }
+            if (s.state === 'up' && Math.random() < failRate(t) * dt) { s.state = 'warn'; s.timer = WARN(); s.since = t; S.incidents++; }
             else if (s.state === 'warn' && (s.timer -= dt) <= 0) { s.state = 'down'; sfx.fail?.(); say(`${s.name} is down`); }
             else if (s.state === 'restart' && (s.timer -= dt) <= 0) { s.state = 'up'; sfx.fixed?.(); }
         });
         const tn = S.tunnel;
-        if (tn.state === 'up' && Math.random() < tunnelRate(t) * dt) { tn.state = 'warn'; tn.timer = WARN_S; tn.since = t; S.incidents++; }
+        if (tn.state === 'up' && Math.random() < tunnelRate(t) * dt) { tn.state = 'warn'; tn.timer = WARN(); tn.since = t; S.incidents++; }
         else if (tn.state === 'warn' && (tn.timer -= dt) <= 0) { tn.state = 'down'; sfx.fail?.(); say('Tunnel is down'); }
         else if (tn.state === 'restart' && (tn.timer -= dt) <= 0) { tn.state = 'up'; sfx.fixed?.(); }
 
@@ -161,7 +170,7 @@ export function startGame() {
             px(SVC_X + 4, y - 2, 4, 4, led);
             text(`${i + 1} ${s.name}`, SVC_X + 12, y, s.state === 'down' ? C.bad : C.text2);
             if (s.state === 'restart') px(SVC_X, y + 8, 80 * (1 - s.timer / RESTART_S), 1, C.gold);
-            if (s.state === 'warn') px(SVC_X, y + 8, 80 * (s.timer / WARN_S), 1, C.gold);
+            if (s.state === 'warn') px(SVC_X, y + 8, 80 * (s.timer / WARN()), 1, C.gold);
         });
 
         // Packets
@@ -194,6 +203,7 @@ export function startGame() {
         ui.title.textContent = title;
         ui.body.textContent = body;
         ui.go.textContent = button;
+        if (k.diffBox) k.diffBox.hidden = speaker === 'Paused';
         ui.overlay.hidden = false;
         ui.go.focus();
     }
@@ -219,12 +229,15 @@ export function startGame() {
         const up = total ? (S.delivered / total) * 100 : 100;
         const mttr = S.repairTimes.length ? S.repairTimes.reduce((a, b) => a + b, 0) / S.repairTimes.length : 0;
         const grade = up >= 99 ? 'Five nines energy' : up >= 95 ? 'Solid on-call' : up >= 85 ? 'Pager fatigue' : 'Postmortem required';
-        const best = store.get('uptime.best', null);
+        const key = k.key('uptime.best');
+        const best = store.get(key, null);
         const score = Number(up.toFixed(1));
         if (!cheat) {
-            if (best == null || score > best) { store.set('uptime.best', score); ui.best.textContent = score + '%'; }
-            window.cwUnlock?.('oncall');
-            if (up >= 99) window.cwUnlock?.('nines');
+            if (best == null || score > best) { store.set(key, score); ui.best.textContent = score + '%'; }
+            if (k.diff !== 'easy') {
+                window.cwUnlock?.('oncall');
+                if (up >= 99) window.cwUnlock?.('nines');
+            }
         }
         overlay('Shift over', grade,
             `${score}% uptime across ${S.incidents} incidents, ${S.early} caught before they went down. Mean time to restart: ${mttr.toFixed(1)} s.${cheat ? ` Cheat on (${cheat}): this shift doesn't count.` : ''}`,
@@ -232,6 +245,7 @@ export function startGame() {
     }
 
     ui.go.addEventListener('click', start);
+    k.difficulty('uptime', () => { reset(); showBest(); });
     document.addEventListener('keydown', e => {
         if (e.target.closest?.('.nav')) return;
         const k = e.key.toLowerCase();

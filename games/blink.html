@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkenlights | Arcade | Campbell Wright</title>
+    <meta name="description" content="Blinkenlights: watch the switch blink its port lights, then repeat the sequence. One more each round.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/blink.html">
+    <meta property="og:title" content="Blinkenlights">
+    <meta property="og:description" content="Blinkenlights: watch the switch blink its port lights, then repeat the sequence. One more each round.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="blink">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Hardware</b> &middot; arcade</p>
+                <h1>Blinkenlights</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Round</dt><dd data-g="round">0</dd></div>
+                <div><dt>Level</dt><dd data-g="level">1</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Link up</p>
+                <h2 data-g="title">Blinkenlights</h2>
+                <p data-g="body">The switch blinks its port lights in a sequence. Watch, then press the same ports in the same order. Each round adds one more blink, and every five rounds the playback gets faster.</p>
+                <button class="btn-start" data-g="go">Watch the lights</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">1</span>–<span class="key">4</span> press a port (up to <span class="key">6</span> on Hard)</p>
+            <p>Tap the ports on touch screens</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

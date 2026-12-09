@@ -3,8 +3,10 @@
 // or fewer for the achievement. Real buttons, so it works with a keyboard.
 import { setup } from './kit.js';
 
-const COLS = 6, ROWS = 4;
-const KEYS = ['adjutant', 'grafana', 'jellyfin', 'kuma', 'ntfy', 'beszel', 'miniflux', 'postgres', 'redis', 'docker', 'tunnel', 'wellthread'];
+const ALL_KEYS = ['adjutant', 'grafana', 'jellyfin', 'kuma', 'ntfy', 'beszel', 'miniflux', 'postgres', 'redis', 'docker', 'tunnel', 'wellthread', 'loki', 'caddy', 'nginx'];
+// Per difficulty: the grid, and the misses that still count as a warm cache.
+const SIZES = { easy: { cols: 4, rows: 4, warm: 6 }, normal: { cols: 6, rows: 4, warm: 10 }, hard: { cols: 6, rows: 5, warm: 14 } };
+let COLS = 6, ROWS = 4;
 
 export function start() {
     const k = setup();
@@ -12,6 +14,8 @@ export function start() {
     let S, cells = [], timer = 0;
 
     function build() {
+        ({ cols: COLS, rows: ROWS } = k.tune(SIZES));
+        board.style.setProperty('--cols', COLS);
         board.innerHTML = '';
         cells = [];
         for (let y = 0; y < ROWS; y++) {
@@ -33,6 +37,7 @@ export function start() {
     }
 
     function reset() {
+        const KEYS = ALL_KEYS.slice(0, COLS * ROWS / 2);
         const deck = [...KEYS, ...KEYS].sort(() => Math.random() - 0.5);
         S = { mode: 'ready', deck, up: [], done: new Array(deck.length).fill(false), misses: 0, t: 0, lock: false, peek: false, cursor: S?.cursor ?? 0 };
         cells.forEach((_, i) => paint(i));
@@ -87,11 +92,12 @@ export function start() {
     function over() {
         S.mode = 'over';
         const t = Math.floor(S.t);
-        if (S.misses <= 10) k.unlock('warmcache');
+        const warm = k.tune(SIZES).warm;
+        if (S.misses <= warm) k.unlock('warmcache');
         if (k.best('cache.best', S.misses, true)) k.stat('best', S.misses);
         k.sfx.trophy?.();
-        k.overlay('All keys cached', S.misses <= 10 ? 'Warm cache' : 'Cache filled',
-            `${S.misses} misses in ${t} s. ${S.misses <= 10 ? '' : 'Ten or fewer is a warm cache.'}${k.cheatNote()}`, 'Flush and refill');
+        k.overlay('All keys cached', S.misses <= warm ? 'Warm cache' : 'Cache filled',
+            `${S.misses} misses in ${t} s. ${S.misses <= warm ? '' : `${warm} or fewer is a warm cache.`}${k.cheatNote()}`, 'Flush and refill');
     }
 
     board.addEventListener('keydown', e => {
@@ -113,7 +119,8 @@ export function start() {
         setTimeout(() => { S.peek = false; cells.forEach((_, i) => paint(i)); }, 1800);
     });
 
+    k.difficulty('cache', () => { S.cursor = 0; build(); reset(); k.stat('best', k.bestOf('cache.best')); });
     build();
     reset();
-    k.stat('best', k.store.get('cache.best', null) ?? '–');
+    k.stat('best', k.bestOf('cache.best'));
 }

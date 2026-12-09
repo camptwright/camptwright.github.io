@@ -688,6 +688,13 @@ img, canvas, svg { display: block; }
 .game-overlay .speaker { font: 24px/1 var(--pixel); color: var(--gold); }
 .game-overlay h2 { font: clamp(40px, 5vw, 64px)/1 var(--pixel); font-weight: 400; color: var(--text); }
 .game-overlay p:not(.speaker) { max-width: 36rem; color: var(--text-2); }
+.diff-pick { display: inline-flex; gap: 0; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.diff-pick[hidden] { display: none; }
+.diff-pick button { height: 32px; padding: 0 12px; font: 20px/1 var(--pixel); color: var(--text-3); transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.diff-pick button + button { border-left: 1px solid var(--line-2); }
+.diff-pick button:hover { color: var(--text); }
+.diff-pick button[aria-pressed="true"] { color: var(--text); background: var(--surface-2); }
+.diff-pick button[aria-pressed="true"]::before { content: '▸ '; color: var(--gold); }
 .game-help { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; font: 20px/1.4 var(--pixel); color: var(--text-3); }
 .key {
     display: inline-block; min-width: 24px; padding: 0 6px; margin: 0 2px;
@@ -704,6 +711,9 @@ img, canvas, svg { display: block; }
     .game-overlay h2 { font-size: 30px; }
     .game-overlay p:not(.speaker) { font-size: 14px; line-height: 18px; }
     .game-overlay .btn-start { height: 40px; padding: 0 16px; font-size: 20px; }
+    .diff-pick button { height: 28px; padding: 0 10px; }
+    /* While a start or end screen is up, let the frame grow so its text and buttons fit */
+    .game-frame:has(> .game-overlay:not([hidden])) { min-height: 272px; }
     .model-stage .hint { display: none; }
 }
 
@@ -833,7 +843,7 @@ img, canvas, svg { display: block; }
 /* Board games (Cache Hit, Root Shell) */
 .board-frame { padding: 12px; max-width: max(320px, calc((100svh - var(--nav-h) - 240px) * 1.8)); margin-inline: auto; }
 .memory { display: grid; gap: 6px; }
-.memory [role="row"] { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.memory [role="row"] { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 6px; }
 .memory .card {
     aspect-ratio: 16 / 10; min-width: 0; padding: 4px;
     font: clamp(14px, 2vw, 26px)/1 var(--pixel); color: var(--text);

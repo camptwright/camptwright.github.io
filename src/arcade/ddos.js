@@ -2,12 +2,15 @@
 // down before they reach it, and dodge the junk they throw. Waves get faster.
 import { setup, W, H } from './kit.js';
 
+// Per difficulty: server health, march speed and how often junk is thrown (higher = less often).
+const TUNE = { easy: { hp: 5, march: 0.8, junk: 1.4 }, normal: { hp: 3, march: 1, junk: 1 }, hard: { hp: 2, march: 1.25, junk: 0.75 } };
 const COLS = 8, ROWS = 4, BW = 12, BH = 7, SX = 22, SY = 14, PY = 168, PW = 14;
 
 export function start() {
     const k = setup();
     const { C, px } = k;
     let S;
+    const T = () => k.tune(TUNE);
 
     function formation(wave) {
         const bots = [];
@@ -15,10 +18,10 @@ export function start() {
         return { bots, fx: 40, fy: 16 + Math.min(wave - 1, 4) * 6, dir: 1 };
     }
     function reset() {
-        S = { mode: 'ready', wave: 1, hp: 3, score: 0, x: W / 2, keys: {}, pointer: null, firing: false, cool: 0, shots: [], junk: [], hurt: 0, fireAcc: 0, frame: 0, ...formation(1) };
+        S = { mode: 'ready', wave: 1, hp: T().hp, score: 0, x: W / 2, keys: {}, pointer: null, firing: false, cool: 0, shots: [], junk: [], hurt: 0, fireAcc: 0, frame: 0, ...formation(1) };
     }
     const alive = () => S.bots.filter(b => b.alive);
-    const march = () => (14 + S.wave * 5) * (1 + (COLS * ROWS - alive().length) / 14);
+    const march = () => (14 + S.wave * 5) * (1 + (COLS * ROWS - alive().length) / 14) * T().march;
     const botX = b => S.fx + b.c * SX, botY = b => S.fy + b.r * SY;
 
     function fire() {
@@ -45,7 +48,7 @@ export function start() {
 
         // The lowest bot in a random column throws junk.
         S.fireAcc += dt;
-        if (S.fireAcc > Math.max(0.35, 1.1 - S.wave * 0.12)) {
+        if (S.fireAcc > Math.max(0.35, 1.1 - S.wave * 0.12) * T().junk) {
             S.fireAcc = 0;
             const cols = [...new Set(live.map(b => b.c))];
             const c = cols[Math.random() * cols.length | 0];
@@ -141,6 +144,7 @@ export function start() {
     k.cv.addEventListener('pointermove', e => { if (S.mode === 'run' && (e.buttons || e.pointerType === 'mouse')) S.pointer = toX(e); });
     addEventListener('pointerup', () => { if (S) S.firing = false; });
 
+    k.difficulty('ddos', () => { reset(); k.stat('best', k.bestOf('ddos.best')); k.stat('hp', S.hp); });
     reset();
-    k.stat('best', k.store.get('ddos.best', null) ?? '–');
+    k.stat('best', k.bestOf('ddos.best'));
 }

@@ -3,6 +3,8 @@
 import { setup, W, H } from './kit.js';
 
 const PH = 28, BALL = 4, WIN = 7, YOU_X = 10, HOST_X = W - 14;
+// Per difficulty: the host's latency (s between looks), its paddle speed, and the serve speed.
+const TUNE = { easy: { lag: 0.24, host: 92, serve: 100 }, normal: { lag: 0.15, host: 112, serve: 115 }, hard: { lag: 0.08, host: 138, serve: 130 } };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export function start() {
@@ -14,9 +16,10 @@ export function start() {
         S = { mode: 'ready', you: 0, host: 0, py: H / 2, hy: H / 2, keys: {}, pointer: null, think: 0, target: H / 2, ball: null };
         serve(1);
     }
-    function serve(dir) { S.ball = { x: W / 2, y: H / 2, vx: dir * 115, vy: (Math.random() - 0.5) * 90, wait: 0.8 }; }
-    const lag = () => (k.cheat ? 0.42 : 0.15);
-    const hostSpeed = () => (k.cheat ? 70 : 112) + S.you * 5;
+    const T = () => k.tune(TUNE);
+    function serve(dir) { S.ball = { x: W / 2, y: H / 2, vx: dir * T().serve, vy: (Math.random() - 0.5) * 90, wait: 0.8 }; }
+    const lag = () => (k.cheat ? 0.42 : T().lag);
+    const hostSpeed = () => (k.cheat ? 70 : T().host) + S.you * 5;
 
     function hit(py, dir, x) {
         const b = S.ball;
@@ -103,7 +106,8 @@ export function start() {
     k.cv.addEventListener('pointermove', e => { if (S.mode === 'run') S.pointer = toY(e); });
     k.cv.addEventListener('pointerdown', e => { if (S.mode === 'run') S.pointer = toY(e); });
 
+    const showBest = () => { const b = k.bestOf('ping.best', null); k.stat('best', b == null ? '–' : `+${b}`); };
+    k.difficulty('ping', () => { reset(); showBest(); });
     reset();
-    const b = k.store.get('ping.best', null);
-    k.stat('best', b == null ? '–' : `+${b}`);
+    showBest();
 }
