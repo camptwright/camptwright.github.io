@@ -34,7 +34,6 @@ document.querySelector('[data-print]')?.addEventListener('click', () => window.p
 
 // Arcade: each game page names its game; only that game's code loads.
 const GAMES = {
-    uptime: () => import('./game.js').then(m => m.startGame()),
     snake: () => import('./arcade/snake.js').then(m => m.start()),
     stack: () => import('./arcade/stack.js').then(m => m.start()),
     sweep: () => import('./arcade/sweep.js').then(m => m.start()),
@@ -42,11 +41,14 @@ const GAMES = {
     ping: () => import('./arcade/ping.js').then(m => m.start()),
     cache: () => import('./arcade/cache.js').then(m => m.start()),
     ddos: () => import('./arcade/ddos.js').then(m => m.start()),
-    balance: () => import('./arcade/balance.js').then(m => m.start()),
     patch: () => import('./arcade/patch.js').then(m => m.start()),
     blink: () => import('./arcade/blink.js').then(m => m.start()),
     runner: () => import('./arcade/runner.js').then(m => m.start()),
     typing: () => import('./arcade/typing.js').then(m => m.start()),
+    climb: () => import('./arcade/climb.js').then(m => m.start()),
+    swarm: () => import('./arcade/swarm.js').then(m => m.start()),
+    hotfix: () => import('./arcade/hotfix.js').then(m => m.start()),
+    daemons: () => import('./arcade/daemons.js').then(m => m.start()),
 };
 const startGame = () => GAMES[document.querySelector('[data-game]')?.dataset.game]?.();
 // Locked until the Konami code: site.js fires cw:arcade-open when it is entered here.

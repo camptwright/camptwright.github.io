@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotfix | Arcade | Campbell Wright</title>
+    <meta name="description" content="Hotfix: a side-scrolling platformer in twelve levels. Run from the frontend to the legacy core, stomp bugs, find the coffee and take down the monolith.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/hotfix.html">
+    <meta property="og:title" content="Hotfix">
+    <meta property="og:description" content="Hotfix: a side-scrolling platformer in twelve levels. Run from the frontend to the legacy core, stomp bugs, find the coffee and take down the monolith.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="hotfix">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Software</b> &middot; arcade</p>
+                <h1>Hotfix</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Score</dt><dd data-g="score">0</dd></div>
+                <div><dt>Level</dt><dd data-g="level">1-1</dd></div>
+                <div><dt>Lives</dt><dd data-g="lives">3</dd></div>
+                <div><dt>Time</dt><dd data-g="time">300</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Prod is down</p>
+                <h2 data-g="title">Hotfix</h2>
+                <p data-g="body">Twelve levels in three worlds, from the frontend to the legacy core. Stomp bugs, kick curled-up worms, and head-butt commit blocks. Coffee lets you take a hit and smash bricks, the linter throws lint, and root access makes you untouchable for a while. Some pipes go somewhere. Each world ends on a bridge with the monolith on it.</p>
+                <button class="btn-start" data-g="go">Push the fix</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">←</span><span class="key">→</span> move, <span class="key">↓</span> into pipes</p>
+            <p><span class="key">Space</span> jump, hold for higher</p>
+            <p><span class="key">X</span> hold to run, tap to throw lint</p>
+            <p>Buttons below the screen on touch</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

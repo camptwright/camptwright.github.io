@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arcade | Campbell Wright</title>
-    <meta name="description" content="Ten short games built for this site, about on-call shifts, cables, racks, bugs, ports, latency, caches, bots, CI and the terminal.">
+    <meta name="description" content="Fifteen short games built for this site, about daemons, hotfixes, botnets, cables, racks, bugs, ports, latency, caches, CI and the terminal.">
     <meta name="robots" content="noindex">
     <link rel="canonical" href="https://camptwright.github.io/arcade.html">
     <meta property="og:title" content="Campbell Wright's arcade">
-    <meta property="og:description" content="Ten short games about servers, bugs and on-call shifts.">
+    <meta property="og:description" content="Fifteen short games about servers, bugs and botnets.">
     <meta property="og:image" content="https://camptwright.github.io/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,18 +21,42 @@
 
     <main id="main" class="game-page arcade">
         <header class="arcade-head">
-            <p class="player-tag"><b>Bonus levels</b> &middot; 13 cabinets</p>
+            <p class="player-tag"><b>Bonus levels</b> &middot; 15 cabinets</p>
             <h1>Arcade</h1>
-            <p class="lede">Short games about the work: on-call shifts, cables, racks, bugs, ports, latency, caches, bots, CI, the terminal, load balancing, patch panels and blinking lights. Each has Easy, Normal and Hard, with a best score for each. They are built from scratch for this site, and old cheat codes still work in all of them.</p>
+            <p class="lede">Short games about the work: daemons, hotfixes, tape libraries, botnets, cables, racks, bugs, ports, latency, caches, CI, the terminal and blinking lights. Each has Easy, Normal and Hard, with a best score for each. They are built from scratch for this site, and old cheat codes still work in all of them.</p>
         </header>
 
         <ul class="cabinets">
             <li class="cabinet cabinet-lead">
-                <a href="/play.html" data-sfx>
-                    <span class="cab-tag">Homelab &middot; on call</span>
-                    <span class="cab-name">Uptime</span>
-                    <span class="cab-line">Keep six services and a tunnel alive for a 90-second shift. Restart early and nothing drops.</span>
-                    <span class="cab-best">Best <b data-best="uptime.best" data-unit="%">–</b></span>
+                <a href="/games/daemons.html" data-sfx>
+                    <span class="cab-tag">Homelab &middot; monster catcher</span>
+                    <span class="cab-name">Daemons</span>
+                    <span class="cab-line">Pick a starter, catch 55 daemons in the cable runs, earn eight certs and take on the Root council.</span>
+                    <span class="cab-best">Best <b data-best="daemons.best" data-unit="/55">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/hotfix.html" data-sfx>
+                    <span class="cab-tag">Software &middot; platformer</span>
+                    <span class="cab-name">Hotfix</span>
+                    <span class="cab-line">Twelve levels, three worlds, pipes, warps and a monolith at the end of each world. Find the coffee.</span>
+                    <span class="cab-best">Best <b data-best="hotfix.best" data-unit=" pts">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/climb.html" data-sfx>
+                    <span class="cab-tag">Hardware &middot; climber</span>
+                    <span class="cab-name">Cable Tray</span>
+                    <span class="cab-line">Climb to the reset switch while a jammed tape library throws cartridges down the trays.</span>
+                    <span class="cab-best">Best <b data-best="climb.best" data-unit=" pts">–</b></span>
+                </a>
+            </li>
+            <li class="cabinet">
+                <a href="/games/swarm.html" data-sfx>
+                    <span class="cab-tag">Security &middot; shooter</span>
+                    <span class="cab-name">Swarm</span>
+                    <span class="cab-line">A botnet swoops into formation, then dives. Shoot down the command nodes for a twin shot.</span>
+                    <span class="cab-best">Best <b data-best="swarm.best" data-unit=" pts">–</b></span>
                 </a>
             </li>
             <li class="cabinet">
@@ -63,7 +87,7 @@
                 <a href="/games/ports.html" data-sfx>
                     <span class="cab-tag">Security &middot; brick breaker</span>
                     <span class="cab-name">Firewall</span>
-                    <span class="cab-line">Bounce the probe to close every open port on three networks.</span>
+                    <span class="cab-line">Close every open port on five networks. Exploits chain, rogue services come back, and power-ups drop.</span>
                     <span class="cab-best">Best <b data-best="ports.best" data-unit=" pts">–</b></span>
                 </a>
             </li>
@@ -95,7 +119,7 @@
                 <a href="/games/runner.html" data-sfx>
                     <span class="cab-tag">Software &middot; runner</span>
                     <span class="cab-name">CI Runner</span>
-                    <span class="cab-line">Jump the failing tests from lint to deploy. The longer it stays green, the faster it runs.</span>
+                    <span class="cab-line">Jump, duck and clear gaps from lint to deploy. Every stage adds a new obstacle.</span>
                     <span class="cab-best">Best <b data-best="runner.best" data-unit=" m">–</b></span>
                 </a>
             </li>
@@ -108,18 +132,10 @@
                 </a>
             </li>
             <li class="cabinet">
-                <a href="/games/balance.html" data-sfx>
-                    <span class="cab-tag">Homelab &middot; reflex</span>
-                    <span class="cab-name">Load Balancer</span>
-                    <span class="cab-line">Aim the router at three servers. Keep them under 100% and sticky sessions home.</span>
-                    <span class="cab-best">Best <b data-best="balance.best" data-unit=" served">–</b></span>
-                </a>
-            </li>
-            <li class="cabinet">
                 <a href="/games/patch.html" data-sfx>
                     <span class="cab-tag">Homelab &middot; puzzle</span>
                     <span class="cab-name">Patch Panel</span>
-                    <span class="cab-line">Turn cable tiles until every server is patched to the switch. Five boards, timed.</span>
+                    <span class="cab-line">Turn cable tiles until every server is patched. Five rooms with walls, locks and bridges, timed.</span>
                     <span class="cab-best">Best <b data-best="patch.best" data-unit=" s">–</b></span>
                 </a>
             </li>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daemons | Arcade | Campbell Wright</title>
+    <meta name="description" content="Daemons: a monster-catching RPG in a server building. 55 daemons to catch and evolve, eight gym leads, trainers, a rival and the Root council. Saves in your browser.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/daemons.html">
+    <meta property="og:title" content="Daemons">
+    <meta property="og:description" content="Daemons: a monster-catching RPG in a server building. 55 daemons to catch and evolve, eight gym leads, trainers, a rival and the Root council. Saves in your browser.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="daemons">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Homelab</b> &middot; arcade</p>
+                <h1>Daemons</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Registered</dt><dd data-g="dex">0/55</dd></div>
+                <div><dt>Certs</dt><dd data-g="certs">0/8</dd></div>
+                <div><dt>Lead</dt><dd data-g="lead">–</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">New server</p>
+                <h2 data-g="title">Daemons</h2>
+                <p data-g="body">Get your first daemon from the Ops lab, then walk the cable runs to battle and hook wild ones. 55 to register, ten types, eight gym leads and the Root council at the end. Progress saves in this browser.</p>
+                <button class="btn-start" data-g="go">Boot up</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">←</span><span class="key">↑</span><span class="key">↓</span><span class="key">→</span> walk and choose</p>
+            <p><span class="key">Space</span> talk, confirm</p>
+            <p><span class="key">X</span> back, hold to run</p>
+            <p><span class="key">Enter</span> menu and save</p>
+            <p>Buttons below the screen on touch</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

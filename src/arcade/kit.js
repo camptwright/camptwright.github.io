@@ -3,6 +3,7 @@
 // at 320x180 and are scaled up pixelated by CSS.
 
 export const W = 320, H = 180;
+const PAD_LABEL = { left: '◂', right: '▸', up: '▴', down: '▾', pause: 'II' };
 
 export function setup() {
     const cv = document.getElementById('game');
@@ -84,6 +85,32 @@ export function setup() {
             let last = 0;
             const f = now => { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; step(dt); requestAnimationFrame(f); };
             (document.fonts?.load('12px VT323') || Promise.resolve()).finally(() => requestAnimationFrame(f));
+        },
+        // Held controls by name, from the keyboard (map: key -> name) and, on touch
+        // screens, an on-screen pad below the frame (pad: names, '|' splits the groups).
+        // game.onPress(name) fires once per press.
+        controls(map, pad = []) {
+            const held = {};
+            const down = n => { if (!held[n]) game.onPress?.(n); held[n] = true; };
+            document.addEventListener('keydown', e => { const n = map[e.key]; if (!n || !game.mine(e)) return; e.preventDefault(); down(n); });
+            document.addEventListener('keyup', e => { const n = map[e.key]; if (n) held[n] = false; });
+            if (pad.length) {
+                const box = document.createElement('div');
+                box.className = 'touch-pad';
+                box.innerHTML = pad.map(n => n === '|' ? '<span></span>' :
+                    `<button type="button" data-pad-key="${n}" aria-label="${n}">${PAD_LABEL[n] || n}</button>`).join('');
+                (cv || ui.overlay).closest('.game-frame').after(box);
+                box.addEventListener('contextmenu', e => e.preventDefault());
+                box.addEventListener('pointerdown', e => {
+                    const b = e.target.closest('[data-pad-key]'); if (!b) return;
+                    e.preventDefault(); b.releasePointerCapture?.(e.pointerId);
+                    b.classList.add('on'); down(b.dataset.padKey);
+                });
+                // Sliding a thumb off a button lets go of it.
+                const up = e => { const b = e.target.closest?.('[data-pad-key]'); if (b) { b.classList.remove('on'); held[b.dataset.padKey] = false; } };
+                ['pointerup', 'pointercancel', 'pointerout'].forEach(t => box.addEventListener(t, up));
+            }
+            return held;
         },
         onCheat(label, fn) {
             document.addEventListener('cw:konami', e => {

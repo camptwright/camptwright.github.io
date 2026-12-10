@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarm | Arcade | Campbell Wright</title>
+    <meta name="description" content="Swarm: a botnet flies in, curls into formation and peels off in dives. Shoot it down, wave after wave.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/swarm.html">
+    <meta property="og:title" content="Swarm">
+    <meta property="og:description" content="Swarm: a botnet flies in, curls into formation and peels off in dives. Shoot it down, wave after wave.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="swarm">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Security</b> &middot; arcade</p>
+                <h1>Swarm</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Score</dt><dd data-g="score">0</dd></div>
+                <div><dt>Wave</dt><dd data-g="wave">1</dd></div>
+                <div><dt>Ships</dt><dd data-g="lives">3</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Incoming</p>
+                <h2 data-g="title">Swarm</h2>
+                <p data-g="body">A botnet flies in and curls into formation, then peels off in dives. Gold command nodes take two hits and lead dives with an escort; shoot one mid-dive and it drops a patch that gives you a twin shot. Divers are worth double.</p>
+                <button class="btn-start" data-g="go">Launch</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">←</span><span class="key">→</span> move</p>
+            <p><span class="key">Space</span> fire, hold for auto</p>
+            <p>Buttons below the screen on touch</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

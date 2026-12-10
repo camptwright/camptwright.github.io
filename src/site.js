@@ -22,6 +22,7 @@
         o.stop(ctx.currentTime + start + dur + 0.02);
     }
     const sfx = {
+        get on() { return soundOn; },   // arcade music checks this
         move()   { if (soundOn) tone(880, 0, 0.03, 0.02); },
         select() { if (soundOn) { tone(660, 0, 0.05); tone(990, 0.05, 0.07); } },
         trophy() { if (soundOn) [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.12)); },
@@ -58,8 +59,6 @@
         konami:   ['Old school', 'Entered the code'],
         respawn:  ['Respawned', 'Got lost and came back'],
         hidden:   ['Hidden hardware', 'Found the machine that is not in the rack'],
-        oncall:   ['On call', 'Finished a shift in Uptime'],
-        nines:    ['Five nines energy', 'Kept 99% uptime for a whole shift'],
         cable:    ['Cable management', 'Ate 25 packets in Packet Snake'],
         halfrack: ['Half rack', 'Stacked 21U in Rack & Stack'],
         zerobugs: ['Zero known bugs', 'Cleared a board in Bug Sweep'],
@@ -69,6 +68,10 @@
         ratelimited: ['Rate limited', 'Cleared wave 3 in Rate Limit'],
         greenbuild: ['Green build', 'Ran 1000 m in CI Runner'],
         rootshell: ['Root shell', 'Typed 35 WPM at 95% accuracy in Root Shell'],
+        topshelf: ['Top shelf', 'Reached the top of every floor in Cable Tray'],
+        swarmed:  ['Swarm cleared', 'Cleared wave 5 in Swarm'],
+        shipped:  ['Shipped it', 'Beat the monolith at the end of Hotfix'],
+        sysadmin: ['Root access', 'Beat the Root council in Daemons'],
     };
     const got = new Set(store.get('ach', []).filter(id => ACH[id]));
 
@@ -196,7 +199,7 @@
         const keys = [['ArrowUp', '\u2191', 'Up'], ['ArrowDown', '\u2193', 'Down'], ['ArrowLeft', '\u2190', 'Left'], ['ArrowRight', '\u2192', 'Right'], ['b', 'B', 'B'], ['a', 'A', 'A']];
         lock.innerHTML = `<p class="speaker">Insert coin</p>
             <h1>The arcade is locked</h1>
-            <p>Thirteen games about servers, bugs and on-call shifts are behind this door. The oldest cheat code in gaming opens it. Type it on any page, or tap it in below.</p>
+            <p>Fifteen games about servers, bugs and botnets are behind this door. The oldest cheat code in gaming opens it. Type it on any page, or tap it in below.</p>
             <div class="code-lights" aria-hidden="true">${code.map(() => '<span data-code-light></span>').join('')}</div>
             <div class="code-pad" role="group" aria-label="Code pad">${keys.map(([k, label, name]) =>
                 `<button type="button" class="pad-key${k.length === 1 ? ' pad-ab' : ''}${k === 'b' ? ' pad-gap' : ''}" data-pad="${k}" aria-label="${name}">${label}</button>`).join('')}</div>
@@ -207,7 +210,7 @@
     function openArcade() {
         root.classList.remove('arcade-locked');
         document.querySelector('.arcade-lock')?.remove();
-        notify('Arcade unlocked', 'Thirteen games, and the code is a cheat in each');
+        notify('Arcade unlocked', 'Fifteen games, and the code is a cheat in each');
         document.dispatchEvent(new Event('cw:arcade-open'));
     }
 
@@ -237,7 +240,7 @@
         cheatDialog.querySelector('[data-cheat-body]').textContent = (on
             ? 'Handheld skin on. Enter the code again to switch it off.'
             : 'Handheld skin off. Enter the code again to bring it back.')
-            + ' Thirteen games are waiting, and the code works as a cheat inside each one.';
+            + ' Fifteen games are waiting, and the code works as a cheat inside each one.';
         if (!cheatDialog.open) cheatDialog.showModal();
         cheatDialog.querySelector('.btn-start').focus();
     }
@@ -263,7 +266,7 @@
     // On other pages: the matching page link, or Quests for quest pages.
     const navLinks = [...document.querySelectorAll('.nav-links a')];
     const p = location.pathname;
-    const here = p.startsWith('/quests/') ? '/#quests' : (p.startsWith('/games/') || p === '/play.html') ? '/arcade.html' : p;
+    const here = p.startsWith('/quests/') ? '/#quests' : (p.startsWith('/games/')) ? '/arcade.html' : p;
     navLinks.forEach(a => a.classList.toggle('cursor', a.getAttribute('href') === here));
 
     const links = navLinks.filter(a => a.hash);

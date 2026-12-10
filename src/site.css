@@ -665,7 +665,7 @@ img, canvas, svg { display: block; }
 .swatch-dmg     { background: linear-gradient(135deg, #0f380f 50%, #9bbc0f 50%); }
 
 /* ----------------------------------------------------------------
-   Game: Uptime
+   Game pages
 ---------------------------------------------------------------- */
 .game-page { max-width: 1160px; margin: 0 auto; padding: calc(var(--nav-h) + 32px) var(--edge) 64px; }
 .game-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -695,6 +695,18 @@ img, canvas, svg { display: block; }
 .diff-pick button:hover { color: var(--text); }
 .diff-pick button[aria-pressed="true"] { color: var(--text); background: var(--surface-2); }
 .diff-pick button[aria-pressed="true"]::before { content: '▸ '; color: var(--gold); }
+/* On-screen buttons for touch screens, added by kit.controls() */
+.touch-pad { display: none; }
+@media (pointer: coarse) {
+    .touch-pad { display: flex; gap: 8px; margin-top: 12px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .touch-pad span { flex: 1; }
+    .touch-pad button {
+        flex: 0 1 56px; min-width: 40px; height: 56px; padding: 0 8px;
+        font: 24px/1 var(--pixel); color: var(--text);
+        border: 1px solid var(--line-2); border-bottom-width: 3px; border-radius: 8px; background: var(--surface);
+    }
+    .touch-pad button.on { background: var(--surface-2); border-color: var(--gold); }
+}
 .game-help { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; font: 20px/1.4 var(--pixel); color: var(--text-3); }
 .key {
     display: inline-block; min-width: 24px; padding: 0 6px; margin: 0 2px;

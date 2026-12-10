@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cable Tray | Arcade | Campbell Wright</title>
+    <meta name="description" content="Cable Tray: climb the server room’s ladders to the reset switch while a jammed tape library throws cartridges down the trays. Three floors.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://camptwright.github.io/games/climb.html">
+    <meta property="og:title" content="Cable Tray">
+    <meta property="og:description" content="Cable Tray: climb the server room’s ladders to the reset switch while a jammed tape library throws cartridges down the trays. Three floors.">
+    <meta property="og:image" content="https://camptwright.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0c0d0b">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--#include nav-->
+
+    <main id="main" class="game-page" data-game="climb">
+        <a class="crumb" href="/arcade.html">◂ Arcade</a>
+        <header class="game-head">
+            <div>
+                <p class="player-tag"><b>Hardware</b> &middot; arcade</p>
+                <h1>Cable Tray</h1>
+            </div>
+            <dl class="game-stats" aria-label="Game status">
+                <div><dt>Score</dt><dd data-g="score">0</dd></div>
+                <div><dt>Floor</dt><dd data-g="floor">1/3</dd></div>
+                <div><dt>Lives</dt><dd data-g="lives">3</dd></div>
+                <div><dt>Best</dt><dd data-g="best">–</dd></div>
+            </dl>
+        </header>
+
+        <div class="game-frame">
+            <canvas id="game" width="320" height="180" tabindex="-1" aria-describedby="game-help"></canvas>
+            <div class="game-overlay" data-g="overlay">
+                <p class="speaker" data-g="speaker">Tape jam</p>
+                <h2 data-g="title">Cable Tray</h2>
+                <p data-g="body">A jammed tape library at the top of the room is throwing cartridges down the cable trays. Climb the ladders to the reset switch. Jump tapes for points; floor 2 adds sparks, floor 3 adds tapes dropped straight down. The bonus counts down, so keep moving.</p>
+                <button class="btn-start" data-g="go">Start climbing</button>
+            </div>
+        </div>
+
+        <div class="game-help" id="game-help">
+            <p><span class="key">←</span><span class="key">→</span> walk, <span class="key">↑</span><span class="key">↓</span> climb</p>
+            <p><span class="key">Space</span> jump</p>
+            <p>Buttons below the screen on touch</p>
+            <p><span class="key">P</span> pause</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-g="announce"></p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
