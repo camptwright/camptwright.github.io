@@ -91,7 +91,17 @@ export function setup() {
         // game.onPress(name) fires once per press.
         controls(map, pad = []) {
             const held = {};
-            const down = n => { if (!held[n]) game.onPress?.(n); held[n] = true; };
+            const recent = [];
+            const typed = n => {
+                recent.push(n); if (recent.length > 16) recent.shift();
+                const s = ',' + recent.join();
+                for (const c of game.codes || []) if (s.endsWith(',' + c.seq)) {
+                    recent.length = 0;
+                    if (!game.cheat?.includes(c.label)) game.cheat = game.cheat ? `${game.cheat}, ${c.label}` : c.label;
+                    c.fn();
+                }
+            };
+            const down = n => { if (!held[n]) { game.onPress?.(n); typed(n); } held[n] = true; };
             document.addEventListener('keydown', e => { const n = map[e.key]; if (!n || !game.mine(e)) return; e.preventDefault(); down(n); });
             document.addEventListener('keyup', e => { const n = map[e.key]; if (n) held[n] = false; });
             if (pad.length) {
@@ -112,6 +122,9 @@ export function setup() {
             }
             return held;
         },
+        // A cheat entered as a sequence of the game's own control names (works on the touch pad too).
+        // Like onCheat, using one marks the run as cheated.
+        code(seq, label, fn) { (game.codes ??= []).push({ seq: seq.join(), label, fn }); },
         onCheat(label, fn) {
             document.addEventListener('cw:konami', e => {
                 e.preventDefault();

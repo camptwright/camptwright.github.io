@@ -834,6 +834,13 @@ export function start() {
     }
     k.onHide = pause;
     k.onCheat('Slow bugs', () => k.say('Cheat on: bugs crawl'));
+    k.code(['down', 'down', 'left', 'right', 'left', 'right', 'jump', 'jump'], 'Extra lives', () => {
+        S.lives += 10; stats(); SFX.up(); k.say(`Cheat on: ten extra lives, ${S.lives} now`);
+    });
+    k.code(['down', 'down', 'right', 'left', 'right', 'left', 'run', 'run'], 'Power-ups', () => {
+        if (!S.p || S.phase !== 'play' || !['run', 'paused'].includes(S.mode)) return k.say('Enter it during a level');
+        power({ kind: 'lint', x: S.p.x, y: S.p.y }); power({ kind: 'root', x: S.p.x, y: S.p.y });
+    });
 
     k.difficulty('hotfix', () => { fresh(0); stats(); k.stat('best', k.bestOf('hotfix.best')); });
     fresh(0);

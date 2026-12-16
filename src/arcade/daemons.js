@@ -154,6 +154,9 @@ export function start() {
             seen: {}, caught: {}, ret: { map: 'boot', x: 5, y: 5 }, heal: null, repel: 0, starter: null, time: 0,
         };
     }
+    // Cheat codes last for the session and live outside S, so they never reach the save.
+    const cheat = { share: false, money: false };
+    const cash = () => cheat.money ? '₵∞' : `₵${S.money}`;
     const saveKey = () => k.key('daemons.save');
     function save() {
         const strip = d => { const { shown, hit, st, faint, sleep, ...rest } = d; return { ...rest, sleep }; };
@@ -590,7 +593,7 @@ export function start() {
         if (result === 'lost') {
             if (B.practice) { yield* say('Rook: Ha. Good battle, though'); }
             else {
-                const lost = Math.floor(S.money / 2);
+                const lost = cheat.money ? 0 : Math.floor(S.money / 2);
                 S.money -= lost;
                 yield* say('Every one of your daemons has stopped', `You dropped ₵${lost} and rushed back to the UPS`);
             }
@@ -825,7 +828,7 @@ export function start() {
             const gain = Math.max(1, Math.floor(D.baseXp(f.sp) * f.lvl / 5 * (B.wild ? 1 : 1.5) * T().xp));
             const got = [...B.parts].filter(d => d.hp > 0 && S.party.includes(d));
             for (const d of got) yield* giveXp(d, Math.floor(gain / got.length * (got.length > 1 ? 1.5 : 1)));
-            if (S.bag.share) for (const d of S.party) if (!got.includes(d) && d.hp > 0) yield* giveXp(d, Math.floor(gain / 2), true);
+            if (S.bag.share || cheat.share) for (const d of S.party) if (!got.includes(d) && d.hp > 0) yield* giveXp(d, Math.floor(gain / 2), true);
             B.parts = new Set([B.me]);
             const next = B.foes.find(d => d.hp > 0);
             if (!next) return 'won';
@@ -1166,7 +1169,7 @@ export function start() {
                 person(g, 36, 28, 'd', 0, ME);
                 txt('Admin card', 64, 24, C.gold, 'left', 16);
                 const hm = Math.floor(S.time / 60);
-                [['Money', `₵${S.money}`], ['Registry', `${count(S.caught)} caught, ${count(S.seen)} seen`], ['Play time', `${Math.floor(hm / 60)}:${String(hm % 60).padStart(2, '0')}`], ['Certs', `${S.certs} of 8`]]
+                [['Money', cash()], ['Registry', `${count(S.caught)} caught, ${count(S.seen)} seen`], ['Play time', `${Math.floor(hm / 60)}:${String(hm % 60).padStart(2, '0')}`], ['Certs', `${S.certs} of 8`]]
                     .forEach(([l, v], j) => { txt(l, 64, 46 + j * 14, C.text2); txt(v, W - 28, 46 + j * 14, C.text, 'right'); });
                 D.CERTS.forEach(([name, type], j) => {
                     const x = 34 + j * 32, y = 116, got = S.flags[`cert${j}`];
@@ -1209,12 +1212,13 @@ export function start() {
             if (top === 0) {
                 const stock = D.SHOP.filter(([need]) => S.certs >= need).flatMap(([, ...ids]) => ids);
                 for (;;) {
-                    const i = yield listScreen('Buy', stock.map(id => [D.ITEMS[id][0], `₵${D.ITEMS[id][1]}`]), j => D.ITEMS[stock[j]][2], { head: `₵${S.money}` });
+                    const i = yield listScreen('Buy', stock.map(id => [D.ITEMS[id][0], `₵${D.ITEMS[id][1]}`]), j => D.ITEMS[stock[j]][2], { head: cash() });
                     if (i < 0) break;
                     const id = stock[i], price = D.ITEMS[id][1];
-                    const n = yield qty(Math.min(99, Math.floor(S.money / price)), price);
+                    const n = yield qty(cheat.money ? 99 : Math.min(99, Math.floor(S.money / price)), price);
                     if (n <= 0) { if (S.money < price) yield* say('You can’t afford that'); continue; }
-                    S.money -= n * price; addItem(id, n); k.sfx.fixed?.();
+                    if (!cheat.money) S.money -= n * price;
+                    addItem(id, n); k.sfx.fixed?.();
                     yield* say(`Here you go: ${n} × ${D.ITEMS[id][0]}`);
                     if (id === 'hook' && n >= 10) { addItem('superhook'); yield* say('You bought ten, so have a super hook on the house'); }
                 }
@@ -1222,7 +1226,7 @@ export function start() {
                 for (;;) {
                     const ids = Object.keys(S.bag).filter(id => S.bag[id] > 0 && !id.startsWith('mod:') && D.ITEMS[id][1] > 0);
                     if (!ids.length) { yield* say('You have nothing to sell'); break; }
-                    const i = yield listScreen('Sell', ids.map(id => [D.ITEMS[id][0], `× ${S.bag[id]}  ₵${D.ITEMS[id][1] / 2}`]), j => D.ITEMS[ids[j]][2], { head: `₵${S.money}` });
+                    const i = yield listScreen('Sell', ids.map(id => [D.ITEMS[id][0], `× ${S.bag[id]}  ₵${D.ITEMS[id][1] / 2}`]), j => D.ITEMS[ids[j]][2], { head: cash() });
                     if (i < 0) break;
                     const id = ids[i], n = yield qty(S.bag[id], D.ITEMS[id][1] / 2);
                     if (n > 0) { S.bag[id] -= n; S.money += n * D.ITEMS[id][1] / 2; k.sfx.fixed?.(); }
@@ -1587,6 +1591,8 @@ export function start() {
     }
     k.onHide = pause;
     k.onCheat('Master hook', () => k.say('Cheat on: every hook holds'));
+    k.code(['left', 'right', 'left', 'right', 'b', 'a', 'b', 'a'], 'XP share', () => { cheat.share = true; k.say('Cheat on: the whole party shares XP'); });
+    k.code(['down', 'down', 'up', 'up', 'b', 'b', 'a', 'a'], 'Infinite money', () => { cheat.money = true; k.say('Cheat on: money never runs out'); });
     // Dev server only: a handle for poking at the game from the console.
     if (import.meta.env?.DEV) window.__daemons = { get S() { return S; }, get R() { return R; }, get B() { return B; }, get M() { return M; }, enter, run, D, warp };
     k.difficulty('daemons', () => { showBest(); });
