@@ -99,6 +99,8 @@ export function setup() {
                     recent.length = 0;
                     if (!game.cheat?.includes(c.label)) game.cheat = game.cheat ? `${game.cheat}, ${c.label}` : c.label;
                     c.fn();
+                    // Codes are entered on the pause screen, where the announce region can't be seen.
+                    if (!ui.overlay.hidden) ui.body.textContent = ui.announce.textContent;
                 }
             };
             const down = n => { if (!held[n]) { game.onPress?.(n); typed(n); } held[n] = true; };
@@ -129,7 +131,8 @@ export function setup() {
             document.addEventListener('cw:konami', e => {
                 e.preventDefault();
                 e.detail.label = label;
-                game.cheat = label;
+                game.konami = true;   // codes from code() also set game.cheat, so games test this for the Konami cheat
+                if (!game.cheat?.includes(label)) game.cheat = game.cheat ? `${game.cheat}, ${label}` : label;
                 fn?.();
             });
         },

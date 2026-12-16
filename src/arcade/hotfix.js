@@ -431,7 +431,7 @@ export function start() {
 
     const FOES = new Set(['bug', 'worm', 'seg', 'reviewer', 'cron', 'packet', 'boss']);
     function ents(dt) {
-        const p = S.p, speed = T().foe * (k.cheat ? 0.5 : 1), onScreen = e => e.x + e.w > S.cam - 8 && e.x < S.cam + W + 8;
+        const p = S.p, speed = T().foe * (k.konami ? 0.5 : 1), onScreen = e => e.x + e.w > S.cam - 8 && e.x < S.cam + W + 8;
         for (const e of L.ents) {
             if (!e.active) { if (e.x < S.cam + W + 24) e.active = true; else continue; }
             if (e.dead === 'flip') { e.vy += GRAV * dt; e.y += e.vy * dt; e.x += e.vx * dt; if (e.y > H + 20) e.gone = true; continue; }
@@ -765,7 +765,7 @@ export function start() {
             shade('Monolith decommissioned', W / 2, 50, '#e8b23a', 'center');
             shade(last ? 'On-call: prod is up. Go home, it is 3am' : `On-call: thanks. The next outage is in World ${L.world + 1}`, W / 2, 64, '#f4f4f4', 'center');
         }
-        if (k.cheat) shade('slow bugs', 8, 22, '#e8b23a');
+        if (k.cheat) shade(k.cheat.toLowerCase(), 8, 22, '#e8b23a');
     }
     function hud() {
         shade(String(S.score).padStart(6, '0'), 8, 8);

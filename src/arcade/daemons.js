@@ -924,7 +924,7 @@ export function start() {
         let shakes;
         const sb = f.status === 'hung' ? 2 : f.status ? 1.5 : 1;
         const a = ((3 * f.max - 2 * f.hp) * D.SPECIES[f.sp][5] * ball) / (3 * f.max) * sb;
-        if (ball >= 255 || k.cheat || a >= 255) shakes = 4;
+        if (ball >= 255 || k.konami || a >= 255) shakes = 4;
         else {
             const b = 1048560 / Math.sqrt(Math.sqrt(16711680 / a));
             shakes = 0; while (shakes < 4 && Math.random() * 65536 < b) shakes++;
@@ -1531,7 +1531,7 @@ export function start() {
         if (R.peek) { panel(W / 2 - 40, 30, 80, 80); mon(R.peek, W / 2, 104, 3, false); }
         if (wid?.draw) wid.draw();
         if (R.fade > 0) { g.fillStyle = `rgba(6,6,6,${R.fade})`; g.fillRect(0, 0, W, H); }
-        if (k.cheat && R.scene !== 'title') txt('master hook', 6, H - 6, C.gold);
+        if (k.cheat && R.scene !== 'title') txt(k.cheat.toLowerCase(), 6, H - 6, C.gold);
     }
 
     // ================================================================ input & loop
