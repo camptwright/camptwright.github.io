@@ -12,7 +12,7 @@ const SOLID = new Set('#B?CSMXu[]{}ve>-TtYFQ_c');
 // Per difficulty: lives, enemy speed, clock.
 const TUNE = { easy: { lives: 5, foe: 0.8, time: 1.3 }, normal: { lives: 3, foe: 1, time: 1 }, hard: { lives: 2, foe: 1.2, time: 0.8 } };
 // Pixels per second. Hold run for the higher top speed; hold jump to go higher.
-const WALK = 62, RUN = 100, ACC = 300, SKID = 700, FRIC = 260, AIR = 220, GH = 450, GL = 1000, FALL = 300, GRAV = 900;
+const WALK = 62, RUN = 100, ACC = 125, SKID = 450, FRIC = 220, AIR = 110, GH = 450, GL = 1000, FALL = 300, GRAV = 900;
 const CHAIN = [100, 200, 400, 500, 800, 1000, 2000, 4000, 5000, 8000];
 const SIZE = { bug: [10, 8], worm: [10, 12], seg: [10, 10], reviewer: [10, 14], bubble: [8, 8], boss: [20, 22] };
 const SPEED = { bug: 26, worm: 24, seg: 22, reviewer: 0, bubble: 0, boss: 0 };

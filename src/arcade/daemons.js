@@ -615,7 +615,7 @@ export function start() {
     const nameOf = d => (d === B.me ? d.sp : B.wild ? `Wild ${d.sp}` : `Foe ${d.sp}`);
     function* sendOut(d) {
         if (B.me) B.me.st = { atk: 0, def: 0, spd: 0, acc: 0 };
-        B.me = d; d.shown = d.hp; d.st = { atk: 0, def: 0, spd: 0, acc: 0 };
+        B.me = d; d.shown = d.hp; d.faint = 0; d.st = { atk: 0, def: 0, spd: 0, acc: 0 };
         B.parts.add(d);
         B.meIn = 1;
         yield* note(`Go, ${d.sp}`, 0.4);
