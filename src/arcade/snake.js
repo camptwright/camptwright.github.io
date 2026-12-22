@@ -22,7 +22,6 @@ export function start() {
     let S;
 
     function reset() {
-        const y = ROWS / 2 | 0;
         S = { mode: 'ready', score: 0, level: 0, food: null, dead: 0 };
         enter(0);
     }

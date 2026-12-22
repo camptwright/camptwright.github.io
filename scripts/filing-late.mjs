@@ -5,7 +5,7 @@
 // Reads every data/**/*.tres in the game repo (plus its scenes, shaders and design docs),
 // turns them into one JSON list, and encrypts it with the code (PBKDF2 -> AES-GCM).
 // Only the ciphertext is written: public/vault/filing-late.json. The code is never stored.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { webcrypto as crypto } from 'node:crypto';

@@ -3,7 +3,7 @@
 // one mid-dive and it drops a patch that gives you a twin shot for a while.
 import { setup, W, H } from './kit.js';
 
-const COLS = 8, ROWS = 4, SX = 24, SY = 14, PY = 166;
+const SX = 24, SY = 14, PY = 166;
 // Per difficulty: lives, seconds between dives, chance a diver shoots, enemy bullet speed.
 const TUNE = {
     easy: { lives: 5, dive: 3.4, shoot: 0.35, bullet: 90 },

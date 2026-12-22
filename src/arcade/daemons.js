@@ -1171,7 +1171,7 @@ export function start() {
                 const hm = Math.floor(S.time / 60);
                 [['Money', cash()], ['Registry', `${count(S.caught)} caught, ${count(S.seen)} seen`], ['Play time', `${Math.floor(hm / 60)}:${String(hm % 60).padStart(2, '0')}`], ['Certs', `${S.certs} of 8`]]
                     .forEach(([l, v], j) => { txt(l, 64, 46 + j * 14, C.text2); txt(v, W - 28, 46 + j * 14, C.text, 'right'); });
-                D.CERTS.forEach(([name, type], j) => {
+                D.CERTS.forEach(([, type], j) => {
                     const x = 34 + j * 32, y = 116, got = S.flags[`cert${j}`];
                     px(x, y, 22, 22, got ? D.TYPE_COLOR[type] : C.surface2);
                     px(x + 4, y + 4, 14, 14, got ? shade(D.TYPE_COLOR[type], 0.7) : C.bg);

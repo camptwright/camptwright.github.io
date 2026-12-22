@@ -3,7 +3,7 @@
 // power-up for the firewall to catch. Run out of breaches and the box is compromised.
 import { setup, W, H } from './kit.js';
 
-const COLS = 8, BW = 34, BH = 12, GAP = 4, X0 = 10, Y0 = 18;
+const BW = 34, BH = 12, GAP = 4, X0 = 10, Y0 = 18;
 const ROWS = [
     ['3389', '445', '23', '21', '5900', '1433', '27017', '11211'],
     ['22', '80', '443', '8080', '8443', '3000', '5000', '9090'],

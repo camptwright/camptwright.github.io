@@ -2,7 +2,6 @@
 // are named after Unix daemons and processes, and their sprites are generated from
 // those names (see daemons-art.js).
 
-export const TYPES = ['BASE', 'NET', 'DISK', 'CPU', 'MEM', 'POWER', 'COOL', 'CRYPT', 'GLITCH', 'KERNEL'];
 export const TYPE_COLOR = {
     BASE: '#a39d8f', NET: '#6fae7a', DISK: '#c99a4c', CPU: '#cf6a4f', MEM: '#9283c9',
     POWER: '#d9c34f', COOL: '#5ea3c4', CRYPT: '#4fa39a', GLITCH: '#b86aa4', KERNEL: '#b0836a',

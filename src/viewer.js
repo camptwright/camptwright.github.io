@@ -2,7 +2,7 @@
 // look as the rack, plus drag to turn, hover (or tap) to name a part, and arrow
 // keys for keyboard users. The model modules build into `root` and register
 // the parts people can point at with `pick(object, name, role)`.
-import { AmbientLight, Box3, Color, DirectionalLight, Group, MeshLambertMaterial, PerspectiveCamera, Raycaster, Scene, Sphere, Vector2, WebGLRenderer } from 'three';
+import { AmbientLight, Box3, DirectionalLight, Group, MeshLambertMaterial, PerspectiveCamera, Raycaster, Scene, Sphere, Vector2, WebGLRenderer } from 'three';
 
 const PIX = 3;
 
@@ -148,5 +148,3 @@ export function viewer(stage, { name = '', role = '', yaw = -0.5, pitch = 0.7 } 
     return v;
 }
 
-// Reads a skin colour from the page, for accents that follow the skin.
-export const cssColor = name => new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#c8a951');
