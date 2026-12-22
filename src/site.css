@@ -868,6 +868,9 @@ img, canvas, svg { display: block; }
 .memory .card.up { background: var(--bg); border-color: var(--line-2); }
 .memory .card.done { color: var(--gold); border-color: transparent; }
 .term-frame { min-height: 320px; display: grid; }
+/* The start screen shares the terminal's grid cell instead of floating over it, so the frame grows to fit it */
+.term-frame > * { grid-area: 1 / 1; }
+.term-frame > .game-overlay { position: static; }
 .term { display: grid; align-content: end; gap: 10px; padding: 16px; font: clamp(22px, 3vw, 34px)/1.2 var(--pixel); }
 .term-log p { color: var(--text-3); }
 .term-target { color: var(--text-3); overflow-wrap: anywhere; }
