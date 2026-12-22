@@ -1,0 +1,9 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "rules": {
+        "no-unused-expressions": "off",
+        "unicorn/no-new-array": "off",
+        "unicorn/no-thenable": "off",
+        "no-unused-vars": ["warn", { "ignoreRestSiblings": true }]
+    }
+}

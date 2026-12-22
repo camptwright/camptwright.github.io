@@ -37,3 +37,8 @@ dist/
 devlog/*.html
 partials/devlog-list.html
 public/feed.xml
+
+# Test output
+coverage/
+test-results/
+playwright-report/

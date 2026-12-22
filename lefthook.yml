@@ -1,0 +1,19 @@
+# Git hooks (https://lefthook.dev). Install once per clone: `lefthook install`.
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    # New files only: existing files keep their dense hand formatting
+    format:
+      files: git diff --cached --name-only --diff-filter=A
+      run: npx prettier --write --ignore-unknown {files}
+      stage_fixed: true
+commit-msg:
+  commands:
+    conventional:
+      run: npx --yes -p @commitlint/cli@21 -p @commitlint/config-conventional@21 commitlint --edit {1}
+pre-push:
+  commands:
+    check:
+      run: task check

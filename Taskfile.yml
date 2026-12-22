@@ -1,0 +1,65 @@
+# Tasks (https://taskfile.dev). `task check` runs on git push; CI runs `task ci` and `task e2e:ci`.
+version: '3'
+
+vars:
+  PW_IMAGE: mcr.microsoft.com/playwright:v1.66.1-noble
+
+tasks:
+  default:
+    cmds: [task --list]
+    silent: true
+
+  check:
+    desc: Everything a push must pass
+    deps: [lint, format:check, test, knip, deps]
+
+  ci:
+    desc: What the CI check job runs
+    cmds:
+      - npm ci
+      - task: check
+
+  # No type check: the site is plain JavaScript, and checkJs reports ~4,000 untyped DOM lookups.
+
+  lint:
+    desc: oxlint
+    cmds: [npm run lint]
+
+  # Existing files keep their dense hand formatting; files added on a branch must be Prettier-clean.
+  format:
+    desc: Prettier on the files this branch adds
+    cmds:
+      - git diff --name-only --diff-filter=A "${BASE_REF:-origin/main}" | xargs -r npx prettier --write --ignore-unknown
+
+  format:check:
+    cmds:
+      - git diff --name-only --diff-filter=A "${BASE_REF:-origin/main}" | xargs -r npx prettier --check --ignore-unknown
+
+  test:
+    desc: Unit tests for the build scripts, with the coverage floor
+    cmds: [npx vitest run --coverage]
+
+  knip:
+    desc: Unused files, dependencies and exports
+    cmds: [npx knip]
+
+  deps:
+    desc: Import rules (dependency-cruiser)
+    cmds: [npx depcruise src scripts]
+
+  e2e:
+    desc: 'Playwright + axe + screenshots, in the CI browser image (needs Docker). Update screenshots: task e2e -- --update-snapshots'
+    cmds:
+      - docker run --rm --ipc=host -v "$PWD:/work" -v /work/node_modules -w /work {{.PW_IMAGE}} sh -c "npm ci --silent && npx playwright test {{.CLI_ARGS}}; s=\$?; chown -R $(id -u):$(id -g) e2e test-results playwright-report 2>/dev/null; exit \$s"
+
+  e2e:ci:
+    cmds:
+      - npm ci
+      - npx playwright test
+
+  audit:
+    desc: Known-vulnerable dependencies and workflow checks
+    cmds:
+      - osv-scanner scan source -r .
+      - actionlint
+      - zizmor .
